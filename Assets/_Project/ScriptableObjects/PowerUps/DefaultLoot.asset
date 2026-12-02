@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a1e810480cdc44a961d209c17b3e91, type: 3}
+  m_Name: DefaultLoot
+  m_EditorClassIdentifier: Game.Runtime::PatiPatlatma.Data.LootTable
+  dropChance: 0.4
+  powerUps:
+  - {fileID: 11400000, guid: 3032c0c1fd853434eab389fbfa015613, type: 2}
+  - {fileID: 11400000, guid: 120dd4db47840af4fbd5ef9c86100872, type: 2}
+  - {fileID: 11400000, guid: c5ac1432de5f6a74496144aa0515bf56, type: 2}
+  - {fileID: 11400000, guid: 2556e5f5602644d438474b1784f3a33a, type: 2}
+  - {fileID: 11400000, guid: c8e105d1645876649b288e838c5237b0, type: 2}

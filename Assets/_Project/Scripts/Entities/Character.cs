@@ -57,6 +57,14 @@ namespace PatiPatlatma.Entities
         /// <summary>Alt sınıfın her kare kararı (girdi okuma, AI). Template Method kancası.</summary>
         protected abstract void Tick();
 
+        /// <summary>Bu hücreye girmekte olan (henüz varmamış) karakter için true.</summary>
+        public bool IsEntering(GridPosition cell) => Mover != null && Mover.IsMovingTo(cell);
+
+        protected override void OnBeforeTeleport()
+        {
+            if (Mover != null) Mover.Stop();
+        }
+
         protected bool TryStep(Direction direction)
         {
             if (direction == Direction.None) return false;

@@ -56,10 +56,14 @@ namespace PatiPatlatma.Entities
         /// <summary>Işınlama (portal, yeniden doğma): görsel ve mantıksal konumu birlikte değiştirir.</summary>
         public void Teleport(GridPosition to)
         {
+            OnBeforeTeleport();
             if (_registered) MoveRegistration(to);
             else Position = to;
             transform.position = Grid.CellToWorld(to);
         }
+
+        /// <summary>Kanca: hareketli varlıklar yarım kalan adımlarını iptal eder.</summary>
+        protected virtual void OnBeforeTeleport() { }
 
         public override string ToString() => $"{name}@{Position}";
     }

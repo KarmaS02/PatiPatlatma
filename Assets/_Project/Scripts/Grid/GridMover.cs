@@ -28,6 +28,9 @@ namespace PatiPatlatma.Grid
         public float CellsPerSecond { get; set; } = 4f;
 
         public bool IsMoving { get; private set; }
+
+        /// <summary>Şu an bu hücreye doğru mu yürüyor? (Kapı gibi tetikleyiciler varışı beklemek için kullanır.)</summary>
+        public bool IsMovingTo(GridPosition cell) => IsMoving && _to == cell;
         public Direction CurrentDirection { get; private set; }
 
         public event Action<Direction> MoveStarted;
