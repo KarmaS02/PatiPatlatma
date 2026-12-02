@@ -23,7 +23,14 @@ namespace PatiPatlatma.Editor.AssetGeneration
                 .ToList();
 
         [MenuItem(Root + "Generate All Assets", priority = 0)]
-        public static void GenerateAll() => GenerateSprites();
+        public static void GenerateAll()
+        {
+            GenerateSprites();
+            TileAssetGenerator.Generate();
+        }
+
+        [MenuItem(Root + "Generate Tiles", priority = 21)]
+        public static void GenerateTiles() => TileAssetGenerator.Generate();
 
         [MenuItem(Root + "Generate Sprites", priority = 20)]
         public static void GenerateSprites()

@@ -3,7 +3,13 @@
     "rootNamespace": "PatiPatlatma.Editor",
     "references": [
         "Game.Runtime",
-        "Unity.2D.Sprite.Editor"
+        "Unity.2D.Sprite.Editor",
+        "Unity.2D.Tilemap.Editor",
+        "Unity.2D.Tilemap.Extras",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
     ],
     "includePlatforms": [
         "Editor"

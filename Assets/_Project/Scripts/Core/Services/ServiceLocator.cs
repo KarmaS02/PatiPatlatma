@@ -53,5 +53,9 @@ namespace PatiPatlatma.Core.Services
         public static bool IsRegistered<TService>() where TService : class => Services.ContainsKey(typeof(TService));
 
         public static void Reset() => Services.Clear();
+
+        /// <summary>Domain reload kapalıyken (Enter Play Mode Options) önceki oturumun servisleri kalmasın.</summary>
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOnPlay() => Reset();
     }
 }
