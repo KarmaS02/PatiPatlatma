@@ -3,6 +3,8 @@
     "rootNamespace": "PatiPatlatma.Tests.EditMode",
     "references": [
         "Game.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
         "Game.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

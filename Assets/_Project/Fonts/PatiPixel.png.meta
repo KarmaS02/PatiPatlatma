@@ -1,0 +1,1276 @@
+fileFormatVersion: 2
+guid: 5ed2439e7801b8c48b065551b9ddfad2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8971618720578811915
+    second: PatiPixel_0
+  - first:
+      213: 1943041764334072055
+    second: PatiPixel_1
+  - first:
+      213: -2051884555543875113
+    second: PatiPixel_2
+  - first:
+      213: 7798496992164791968
+    second: PatiPixel_3
+  - first:
+      213: -7909100439193926049
+    second: PatiPixel_4
+  - first:
+      213: -3530467147601360915
+    second: PatiPixel_5
+  - first:
+      213: -5922553370168156214
+    second: PatiPixel_6
+  - first:
+      213: -2836170661574180989
+    second: PatiPixel_7
+  - first:
+      213: 5446560340342999824
+    second: PatiPixel_8
+  - first:
+      213: 1052591353242167394
+    second: PatiPixel_9
+  - first:
+      213: -2378593764069198484
+    second: PatiPixel_10
+  - first:
+      213: -5967084150968849510
+    second: PatiPixel_11
+  - first:
+      213: 4141346056530742085
+    second: PatiPixel_12
+  - first:
+      213: -3784903441631365130
+    second: PatiPixel_13
+  - first:
+      213: 3396013190830290696
+    second: PatiPixel_14
+  - first:
+      213: -6616775346989259931
+    second: PatiPixel_15
+  - first:
+      213: 3146464729298307441
+    second: PatiPixel_16
+  - first:
+      213: -6673721732758754298
+    second: PatiPixel_17
+  - first:
+      213: -3096267780031033870
+    second: PatiPixel_18
+  - first:
+      213: 7856105178856986797
+    second: PatiPixel_19
+  - first:
+      213: -1357852522101018558
+    second: PatiPixel_20
+  - first:
+      213: -3698180455090330457
+    second: PatiPixel_21
+  - first:
+      213: 5014077839041985601
+    second: PatiPixel_22
+  - first:
+      213: 8397362740799240634
+    second: PatiPixel_23
+  - first:
+      213: 4788142198743691047
+    second: PatiPixel_24
+  - first:
+      213: 1163289162745670514
+    second: PatiPixel_25
+  - first:
+      213: 1021422866933834314
+    second: PatiPixel_26
+  - first:
+      213: 3711755056556289590
+    second: PatiPixel_27
+  - first:
+      213: 3476127137052519036
+    second: PatiPixel_28
+  - first:
+      213: 7090102199595856627
+    second: PatiPixel_29
+  - first:
+      213: 6132343051049184929
+    second: PatiPixel_30
+  - first:
+      213: 2781974323322105067
+    second: PatiPixel_31
+  - first:
+      213: -2206113308894392491
+    second: PatiPixel_32
+  - first:
+      213: 8713844226354685164
+    second: PatiPixel_33
+  - first:
+      213: -7934583960554828523
+    second: PatiPixel_34
+  - first:
+      213: 1018048816669707176
+    second: PatiPixel_35
+  - first:
+      213: -5687835375399352644
+    second: PatiPixel_36
+  - first:
+      213: -6793371009085615489
+    second: PatiPixel_37
+  - first:
+      213: -9055743686584440168
+    second: PatiPixel_38
+  - first:
+      213: 7522236331418518250
+    second: PatiPixel_39
+  - first:
+      213: -1195834495069560819
+    second: PatiPixel_40
+  - first:
+      213: -830133492072894788
+    second: PatiPixel_41
+  - first:
+      213: 1103719673884746265
+    second: PatiPixel_42
+  - first:
+      213: 5791098235742502996
+    second: PatiPixel_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PatiPixel_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7c7abae486e7380800000000000000
+      internalID: -8971618720578811915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_1
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f071e2a03217fa10800000000000000
+      internalID: 1943041764334072055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_2
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d172ba3edd3683e0800000000000000
+      internalID: -2051884555543875113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_3
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a64fe732b3d93c60800000000000000
+      internalID: 7798496992164791968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f56c5f40e0b3d3290800000000000000
+      internalID: -7909100439193926049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7c800a5d2410fc0800000000000000
+      internalID: -3530467147601360915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_6
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf95dfb61ddecda0800000000000000
+      internalID: -5922553370168156214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_7
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 116
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f7c7a5fc5e3a8d0800000000000000
+      internalID: -2836170661574180989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_8
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01b00edb5c1169b40800000000000000
+      internalID: 5446560340342999824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_9
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 268a5a7424e8b9e00800000000000000
+      internalID: 1052591353242167394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_10
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6532bbe2998dfed0800000000000000
+      internalID: -2378593764069198484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b63a46498a03da0800000000000000
+      internalID: -5967084150968849510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_12
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54bca7feb44097930800000000000000
+      internalID: 4141346056530742085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_13
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7b8648f52597bc0800000000000000
+      internalID: -3784903441631365130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_14
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807faf31100112f20800000000000000
+      internalID: 3396013190830290696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563a42c01ed7c24a0800000000000000
+      internalID: -6616775346989259931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_16
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1790f18200d7aab20800000000000000
+      internalID: 3146464729298307441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_17
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c2c15617d2263a0800000000000000
+      internalID: -6673721732758754298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_18
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd43c9dbd8d705d0800000000000000
+      internalID: -3096267780031033870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_19
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da890e7690e760d60800000000000000
+      internalID: 7856105178856986797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_20
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 77
+        width: 13
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240fcca4350f72de0800000000000000
+      internalID: -1357852522101018558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a46c0b487c6dacc0800000000000000
+      internalID: -3698180455090330457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_22
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c71489a35959540800000000000000
+      internalID: 5014077839041985601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_23
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab9707febec698470800000000000000
+      internalID: 8397362740799240634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_24
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72fec2a06f5e27240800000000000000
+      internalID: 4788142198743691047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_25
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 103
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b64848455d42010800000000000000
+      internalID: 1163289162745670514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_26
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a426d0d8fa2dc2e00800000000000000
+      internalID: 1021422866933834314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_27
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63e2c47ee8dc28330800000000000000
+      internalID: 3711755056556289590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_28
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a6c1eb63fad3030800000000000000
+      internalID: 3476127137052519036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_29
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 103
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f27024b26a156260800000000000000
+      internalID: 7090102199595856627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae2f9ea3857a1550800000000000000
+      internalID: 6132343051049184929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_31
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 90
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec2fd358ee8b9620800000000000000
+      internalID: 2781974323322105067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_32
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 90
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f861152af4261e0800000000000000
+      internalID: -2206113308894392491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_33
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 90
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce4a5fbe72bcde870800000000000000
+      internalID: 8713844226354685164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_34
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 90
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d0e965de1b2e190800000000000000
+      internalID: -7934583960554828523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_35
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 90
+        width: 27
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8abca914106d02e00800000000000000
+      internalID: 1018048816669707176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_36
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 90
+        width: 23
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6cb6c8cdfb011b0800000000000000
+      internalID: -5687835375399352644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 77
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72d3006f0919b1a0800000000000000
+      internalID: -6793371009085615489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_38
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 77
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ae520b819835280800000000000000
+      internalID: -9055743686584440168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_39
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 76
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae20db2c61a546860800000000000000
+      internalID: 7522236331418518250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_40
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 76
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00683fccda876fe0800000000000000
+      internalID: -1195834495069560819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_41
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 77
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe27d8bcf5ca74f0800000000000000
+      internalID: -830133492072894788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_42
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 77
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912a2851233315f00800000000000000
+      internalID: 1103719673884746265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PatiPixel_43
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 76
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450c2d0b92d1e5050800000000000000
+      internalID: 5791098235742502996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PatiPixel_0: -8971618720578811915
+      PatiPixel_1: 1943041764334072055
+      PatiPixel_10: -2378593764069198484
+      PatiPixel_11: -5967084150968849510
+      PatiPixel_12: 4141346056530742085
+      PatiPixel_13: -3784903441631365130
+      PatiPixel_14: 3396013190830290696
+      PatiPixel_15: -6616775346989259931
+      PatiPixel_16: 3146464729298307441
+      PatiPixel_17: -6673721732758754298
+      PatiPixel_18: -3096267780031033870
+      PatiPixel_19: 7856105178856986797
+      PatiPixel_2: -2051884555543875113
+      PatiPixel_20: -1357852522101018558
+      PatiPixel_21: -3698180455090330457
+      PatiPixel_22: 5014077839041985601
+      PatiPixel_23: 8397362740799240634
+      PatiPixel_24: 4788142198743691047
+      PatiPixel_25: 1163289162745670514
+      PatiPixel_26: 1021422866933834314
+      PatiPixel_27: 3711755056556289590
+      PatiPixel_28: 3476127137052519036
+      PatiPixel_29: 7090102199595856627
+      PatiPixel_3: 7798496992164791968
+      PatiPixel_30: 6132343051049184929
+      PatiPixel_31: 2781974323322105067
+      PatiPixel_32: -2206113308894392491
+      PatiPixel_33: 8713844226354685164
+      PatiPixel_34: -7934583960554828523
+      PatiPixel_35: 1018048816669707176
+      PatiPixel_36: -5687835375399352644
+      PatiPixel_37: -6793371009085615489
+      PatiPixel_38: -9055743686584440168
+      PatiPixel_39: 7522236331418518250
+      PatiPixel_4: -7909100439193926049
+      PatiPixel_40: -1195834495069560819
+      PatiPixel_41: -830133492072894788
+      PatiPixel_42: 1103719673884746265
+      PatiPixel_43: 5791098235742502996
+      PatiPixel_5: -3530467147601360915
+      PatiPixel_6: -5922553370168156214
+      PatiPixel_7: -2836170661574180989
+      PatiPixel_8: 5446560340342999824
+      PatiPixel_9: 1052591353242167394
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

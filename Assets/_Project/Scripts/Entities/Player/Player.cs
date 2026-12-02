@@ -25,6 +25,11 @@ namespace PatiPatlatma.Entities.Players
         public PlayerStats Stats { get; private set; }
         public BombInventory Bombs { get; private set; }
 
+        /// <summary>Duraklatma, menü ve sonuç ekranlarında oyun girdisi yok sayılır (LevelSession oyun durumuna göre ayarlar).</summary>
+        public bool InputLocked { get; set; }
+
+        public event System.Action<Player> Respawned;
+
         protected override float MoveSpeed => Stats.Speed;
         protected override float InvulnerabilityDuration => config.InvulnerabilityDuration;
 
@@ -61,7 +66,7 @@ namespace PatiPatlatma.Entities.Players
 
         protected override void Tick()
         {
-            _directions.Update(_input.MoveInput);
+            _directions.Update(InputLocked ? Vector2.zero : _input.MoveInput);
             if (IsMoving) return;
 
             var primary = _directions.Primary;
@@ -76,7 +81,7 @@ namespace PatiPatlatma.Entities.Players
 
         public void PlaceBomb()
         {
-            if (!IsAlive || IsFrozen || !Bombs.CanPlace) return;
+            if (!IsAlive || IsFrozen || InputLocked || !Bombs.CanPlace) return;
 
             var data = Bombs.Current;
             int range = Mathf.Max(1, Stats.Range + data.RangeModifier);
@@ -88,7 +93,7 @@ namespace PatiPatlatma.Entities.Players
 
         public void CycleBomb()
         {
-            if (!IsAlive) return;
+            if (!IsAlive || InputLocked) return;
             Bombs.Cycle();
         }
 
@@ -108,10 +113,17 @@ namespace PatiPatlatma.Entities.Players
             return true;
         }
 
-        protected override void OnDeath()
+        /// <summary>Can sistemi LevelSession'dadır; oyuncu yalnızca ölümünü bildirir (Died olayı).</summary>
+        protected override void OnDeath() { }
+
+        /// <summary>Can kaldıysa LevelSession çağırır: başlangıç hücresinde, kısa dokunulmazlıkla yeniden doğar. Güçler korunur.</summary>
+        public void Respawn(GridPosition cell)
         {
-            // Faz 5: can azaltma, yeniden doğma, GameEvent yayını.
-            Debug.Log("Kedi yakalandı!");
+            Teleport(cell);
+            Revive();
+            Facing = Direction.Down;
+            MakeInvulnerable(config.InvulnerabilityDuration);
+            Respawned?.Invoke(this);
         }
 
         private BombFactory Factory => _bombFactory != null ? _bombFactory : (_bombFactory = ServiceLocator.Get<BombFactory>());

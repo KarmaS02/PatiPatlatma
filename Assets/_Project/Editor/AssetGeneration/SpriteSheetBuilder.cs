@@ -110,7 +110,7 @@ namespace PatiPatlatma.Editor.AssetGeneration
                     rect = new Rect(i * def.FrameWidth, 0, def.FrameWidth, def.FrameHeight),
                     alignment = SpriteAlignment.Custom,
                     pivot = def.Pivot,
-                    border = Vector4.zero,
+                    border = def.Border,
                     spriteID = existingIds.TryGetValue(name, out var id) ? id : GUID.Generate(),
                 });
             }

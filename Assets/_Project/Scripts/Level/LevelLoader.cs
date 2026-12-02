@@ -6,7 +6,8 @@ namespace PatiPatlatma.Level
 {
     /// <summary>
     /// Bölüm sahnesinin tek kalıcı bileşeni: Awake'te <see cref="LevelData"/>'dan bütün sahneyi kurar ve kamerayı ortalar.
-    /// Menü (Faz 5) hangi bölümün yükleneceğini <see cref="Pending"/> ile bildirir; boşsa sahnedeki varsayılan kullanılır.
+    /// GameManager hangi bölümün yükleneceğini <see cref="Pending"/> ile bildirir; boşsa sahnedeki varsayılan kullanılır.
+    /// Kurulumdan sonra bölümü GameManager'a teslim eder (sahne doğrudan açıldıysa yönetici o an oluşturulur).
     /// </summary>
     [DefaultExecutionOrder(-900)]
     public sealed class LevelLoader : MonoBehaviour
@@ -39,6 +40,7 @@ namespace PatiPatlatma.Level
             Builder.Build();
             CenterCamera();
             ServiceLocator.Register(this);
+            GameFlow.GameManager.Ensure().OnLevelLoaded(this);
         }
 
         private void OnDestroy() => ServiceLocator.Unregister(this);
