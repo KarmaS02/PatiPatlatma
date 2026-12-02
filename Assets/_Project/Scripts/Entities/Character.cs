@@ -31,6 +31,9 @@ namespace PatiPatlatma.Entities
         public event Action<Character> Died;
         public event Action<Character, float> FrozenFor;
 
+        /// <summary>Başlangıç canı; düşmanlar EnemyData'dan okur.</summary>
+        protected virtual int MaxHealth => maxHealth;
+
         /// <summary>Saniyedeki hücre sayısı. Player bunu PlayerStats'tan, Enemy EnemyData'dan alır.</summary>
         protected abstract float MoveSpeed { get; }
 
@@ -44,7 +47,7 @@ namespace PatiPatlatma.Entities
         protected virtual void Awake()
         {
             Mover = GetComponent<GridMover>();
-            Health = maxHealth;
+            Health = MaxHealth;
         }
 
         protected virtual void Update()
@@ -120,7 +123,7 @@ namespace PatiPatlatma.Entities
         protected void Revive()
         {
             IsAlive = true;
-            Health = maxHealth;
+            Health = MaxHealth;
             _frozenUntil = 0f;
         }
     }

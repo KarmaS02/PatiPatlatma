@@ -56,6 +56,9 @@ namespace PatiPatlatma.Bombs
 
         protected abstract IExplosionPattern CreatePattern();
 
+        /// <summary>Bomba şimdi patlasaydı yanacak hücreler (AI tehlike haritası için; yan etkisiz).</summary>
+        public IReadOnlyList<ExplosionCell> PredictCells() => CreatePattern().GetCells(Grid.Model, Position, Range);
+
         protected virtual ExplosionEffect CreateEffect() => new DamageEffect(Data.Damage, Data.Visual);
 
         protected virtual void Update()

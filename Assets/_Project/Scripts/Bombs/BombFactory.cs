@@ -17,7 +17,11 @@ namespace PatiPatlatma.Bombs
     public sealed class BombFactory : MonoBehaviour
     {
         private readonly Dictionary<BombData, ObjectPool<Bomb>> _pools = new();
+        private readonly HashSet<Bomb> _active = new();
         private GridManager _grid;
+
+        /// <summary>Sahnedeki kurulu bombalar (AI tehlike haritası okur).</summary>
+        public IReadOnlyCollection<Bomb> ActiveBombs => _active;
 
         private void Awake()
         {
@@ -39,6 +43,8 @@ namespace PatiPatlatma.Bombs
             bomb.transform.position = _grid.CellToWorld(cell); // OnEnable bu konumdan hücreye kaydolur
             bomb.gameObject.SetActive(true);
             bomb.Arm(data, owner, range);
+            _active.Add(bomb);
+            bomb.Finished += b => _active.Remove(b);
             bomb.Finished += pool.Release;
             return true;
         }

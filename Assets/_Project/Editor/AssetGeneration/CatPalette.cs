@@ -59,6 +59,14 @@ namespace PatiPatlatma.Editor.AssetGeneration
         public Color32 this[char key] =>
             TryGet(key, out var c) ? c : throw new KeyNotFoundException($"Palette'te '{key}' rengi yok.");
 
-        private static Color32 Hex(byte r, byte g, byte b) => new(r, g, b, 255);
+        /// <summary>Bazı renkleri değiştirilmiş kopya (palet takası: ör. mor rakip kedi).</summary>
+        public CatPalette With(params (char Key, Color32 Color)[] overrides)
+        {
+            var colors = new Dictionary<char, Color32>(_colors);
+            foreach (var (key, color) in overrides) colors[key] = color;
+            return new CatPalette(colors);
+        }
+
+        public static Color32 Hex(byte r, byte g, byte b) => new(r, g, b, 255);
     }
 }

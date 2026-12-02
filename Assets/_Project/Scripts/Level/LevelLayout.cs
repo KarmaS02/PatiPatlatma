@@ -16,6 +16,7 @@ namespace PatiPatlatma.Level
         Furniture,    // 'F' kırılmaz koltuk (varlık)
         Portal,       // 'a'..'h' eşli kedi kapıları
         PlayerSpawn,  // 'P'
+        EnemySpawn,   // '1'..'9' → LevelData düşman listesinin n. öğesi
     }
 
     /// <summary>
@@ -24,23 +25,29 @@ namespace PatiPatlatma.Level
     /// </summary>
     public sealed class LevelLayout
     {
-        public const string Legend = "W dış duvar, # kitaplık, . zemin (rastgele kutu olabilir), _ boş zemin, x kutu, o süt kutusu, F koltuk, P oyuncu, a-h kapı çiftleri";
+        public const string Legend = "W dış duvar, # kitaplık, . zemin (rastgele kutu olabilir), _ boş zemin, x kutu, o süt kutusu, F koltuk, P oyuncu, a-h kapı çiftleri, 1-9 düşman (LevelData listesindeki sıra)";
 
         private readonly CellKind[,] _cells;
         private readonly List<(GridPosition A, GridPosition B)> _portalPairs;
+        private readonly List<(int RosterIndex, GridPosition Cell)> _enemySpawns;
 
         public int Width { get; }
         public int Height { get; }
         public GridPosition PlayerSpawn { get; }
         public IReadOnlyList<(GridPosition A, GridPosition B)> PortalPairs => _portalPairs;
 
-        private LevelLayout(CellKind[,] cells, GridPosition spawn, List<(GridPosition, GridPosition)> portals)
+        /// <summary>Düşman doğma noktaları; RosterIndex 0 tabanlıdır ('1' → 0).</summary>
+        public IReadOnlyList<(int RosterIndex, GridPosition Cell)> EnemySpawns => _enemySpawns;
+
+        private LevelLayout(CellKind[,] cells, GridPosition spawn, List<(GridPosition, GridPosition)> portals,
+            List<(int, GridPosition)> enemies)
         {
             _cells = cells;
             Width = cells.GetLength(0);
             Height = cells.GetLength(1);
             PlayerSpawn = spawn;
             _portalPairs = portals;
+            _enemySpawns = enemies;
         }
 
         public CellKind this[GridPosition p] => _cells[p.X, p.Y];
@@ -91,6 +98,7 @@ namespace PatiPatlatma.Level
             var cells = new CellKind[width, height];
             var portals = new Dictionary<char, List<GridPosition>>();
             GridPosition? spawn = null;
+            var enemies = new List<(int, GridPosition)>();
 
             for (int row = 0; row < height; row++)
             for (int x = 0; x < width; x++)
@@ -103,6 +111,10 @@ namespace PatiPatlatma.Level
                 {
                     if (spawn.HasValue) throw new FormatException($"Birden fazla oyuncu doğma noktası: {spawn.Value} ve {pos}.");
                     spawn = pos;
+                }
+                else if (c is >= '1' and <= '9')
+                {
+                    enemies.Add((c - '1', pos));
                 }
                 else if (c is >= 'a' and <= 'h')
                 {
@@ -121,7 +133,7 @@ namespace PatiPatlatma.Level
                 pairs.Add((pair.Value[0], pair.Value[1]));
             }
 
-            return new LevelLayout(cells, spawn.Value, pairs);
+            return new LevelLayout(cells, spawn.Value, pairs, enemies);
         }
 
         private static CellKind Classify(char c, GridPosition pos) => c switch
@@ -135,6 +147,7 @@ namespace PatiPatlatma.Level
             'F' => CellKind.Furniture,
             'P' => CellKind.PlayerSpawn,
             >= 'a' and <= 'h' => CellKind.Portal,
+            >= '1' and <= '9' => CellKind.EnemySpawn,
             _ => throw new FormatException($"{pos} konumunda bilinmeyen karakter '{c}'. Gösterim: {Legend}"),
         };
     }

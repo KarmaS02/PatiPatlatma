@@ -20,7 +20,7 @@ MonoBehaviour:
 
     W_#.#.#.#.#.#.W
 
-    W.....o.......W
+    W.....o......1W
 
     W.#.#.#.#.#.#.W
 
@@ -28,15 +28,15 @@ MonoBehaviour:
 
     W.#.#.#x#.#.#.W
 
-    W.o.....x....bW
+    W.o.....x..3.bW
 
     W.#.#.#.#.#.#.W
 
-    W.......o.....W
+    W1......o.....W
 
     W.#.#.#.#.#.#_W
 
-    W.a.........__W
+    W.a....2....__W
 
     WWWWWWWWWWWWWWW'
   destructibleDensity: 0.45
@@ -50,3 +50,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: aef39692347060c4ebc1dbddeab531f9, type: 2}
   - {fileID: 11400000, guid: 33cd005886ecb6b419f48a9d758fc6f5, type: 2}
   barrelRange: 2
+  enemyRoster:
+  - {fileID: 11400000, guid: bbea13c75348544419f8146ca69b3096, type: 2}
+  - {fileID: 11400000, guid: 11fd7d9b8e2fc574895613e08677cc96, type: 2}
+  - {fileID: 11400000, guid: e00aee8a972b45840b089bd445559de8, type: 2}

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using PatiPatlatma.Bombs;
 using PatiPatlatma.Data;
+using PatiPatlatma.Entities.Enemies;
+using PatiPatlatma.Entities.Enemies.AI;
 using PatiPatlatma.Entities.Players;
 using PatiPatlatma.Grid;
 using PatiPatlatma.MapObjects;
@@ -27,6 +29,8 @@ namespace PatiPatlatma.Level
         private readonly LevelTheme _theme;
         private readonly Transform _root;
         private Transform _entities;
+        private AIService _ai;
+        private EnemyFactory _enemyFactory;
 
         public LevelLayout Layout { get; private set; }
         public GridManager Grid { get; private set; }
@@ -34,6 +38,7 @@ namespace PatiPatlatma.Level
         public List<DestructibleBlock> Boxes { get; } = new();
         public List<ExplosiveBarrel> Barrels { get; } = new();
         public List<PortalTile> Portals { get; } = new();
+        public List<Enemy> Enemies { get; } = new();
 
         public LevelBuilder(LevelData data, Transform root)
         {
@@ -81,6 +86,8 @@ namespace PatiPatlatma.Level
             go.AddComponent<ExplosionService>().Configure(_theme.Flames);
             go.AddComponent<BombFactory>();
             go.AddComponent<PowerUpFactory>().Configure(_theme.PowerUp);
+            _ai = go.AddComponent<AIService>();
+            _enemyFactory = go.AddComponent<EnemyFactory>();
             go.SetActive(true);
         }
 
@@ -99,7 +106,16 @@ namespace PatiPatlatma.Level
             Player = Spawn(_theme.Player, Layout.PlayerSpawn);
             if (_data.AllowedBombTypes is { Length: > 0 }) Player.SetBombTypes(_data.AllowedBombTypes);
 
+            // Düşmanlar pasif kökün altında yapılandırılır; kök açılınca hepsi birlikte uyanır.
+            foreach (var (index, cell) in Layout.EnemySpawns)
+            {
+                if (index >= _data.EnemyRoster.Length || _data.EnemyRoster[index] == null)
+                    throw new InvalidOperationException($"{_data.name}: haritadaki '{index + 1}' için düşman listesinde öğe yok.");
+                SpawnEnemy(_data.EnemyRoster[index], cell);
+            }
+
             root.SetActive(true);
+            _ai.SetTarget(Player);
         }
 
         // ---------- Spawn API ----------
@@ -121,6 +137,13 @@ namespace PatiPatlatma.Level
         }
 
         public IndestructibleWall SpawnFurniture(GridPosition cell) => Spawn(_theme.Furniture, cell);
+
+        public Enemy SpawnEnemy(EnemyData data, GridPosition cell)
+        {
+            var enemy = _enemyFactory.Spawn(data, cell, _entities);
+            Enemies.Add(enemy);
+            return enemy;
+        }
 
         public (PortalTile A, PortalTile B) SpawnPortalPair(GridPosition a, GridPosition b, int colorIndex)
         {

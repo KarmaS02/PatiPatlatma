@@ -71,7 +71,7 @@ namespace PatiPatlatma.Editor.AssetGeneration.SpriteDefinitions
         private const string FeetLeftUp = "..kkkk....kcck..";
         private const string FeetRightUp = "..kcck....kkkk..";
 
-        private static readonly IReadOnlyList<IReadOnlyList<string>> AllFrames = new IReadOnlyList<string>[]
+        internal static readonly IReadOnlyList<IReadOnlyList<string>> AllFrames = new IReadOnlyList<string>[]
         {
             DownIdle, WithRows(DownIdle, (15, FeetRightUp)), WithRows(DownIdle, (15, FeetLeftUp)),
             UpIdle, WithRows(UpIdle, (15, FeetRightUp)), WithRows(UpIdle, (15, FeetLeftUp)),
@@ -82,7 +82,7 @@ namespace PatiPatlatma.Editor.AssetGeneration.SpriteDefinitions
             WithRows(DownIdle, (6, ".kooooooooooook."), (7, ".kokkooooookkok."), (9, ".kccccckkccccck.")),
         };
 
-        private static readonly IReadOnlyList<string> Labels = new[]
+        internal static readonly IReadOnlyList<string> Labels = new[]
         {
             "Down_Idle", "Down_Walk1", "Down_Walk2",
             "Up_Idle", "Up_Walk1", "Up_Walk2",

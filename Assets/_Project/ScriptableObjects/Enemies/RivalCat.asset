@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 648222d345dd51640a335a8cab0cb32c, type: 3}
+  m_Name: RivalCat
+  m_EditorClassIdentifier: Game.Runtime::PatiPatlatma.Data.EnemyData
+  displayName: Rakip Kedi
+  prefab: {fileID: 2720507583094154257, guid: ac7413ba703a7e74abfedbc839127958, type: 3}
+  maxHealth: 1
+  moveSpeed: 3.2
+  chaseSpeedMultiplier: 1
+  contactDamage: 1
+  despawnDelay: 1
+  detectionRange: 7
+  scoreValue: 300
+  bombData: {fileID: 11400000, guid: 6fb5597b86f77df45bda3a3348e68e4f, type: 2}
+  bombRange: 2
+  bombCooldown: 3.5

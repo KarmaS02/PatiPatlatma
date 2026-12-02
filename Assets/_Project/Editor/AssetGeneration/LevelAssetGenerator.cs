@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using PatiPatlatma.Data;
 using PatiPatlatma.Entities;
+using PatiPatlatma.Entities.Enemies;
 using PatiPatlatma.Entities.Players;
 using PatiPatlatma.MapObjects;
 using PatiPatlatma.PowerUps;
@@ -26,6 +27,8 @@ namespace PatiPatlatma.Editor.AssetGeneration
         public const string PowerUpPrefabPath = "Assets/_Project/Prefabs/PowerUps/PowerUp.prefab";
         public const string PowerUpFolder = "Assets/_Project/ScriptableObjects/PowerUps";
         public const string LevelFolder = "Assets/_Project/ScriptableObjects/Levels";
+        public const string EnemyPrefabFolder = "Assets/_Project/Prefabs/Enemies";
+        public const string EnemyDataFolder = "Assets/_Project/ScriptableObjects/Enemies";
         public const string ThemePath = LevelFolder + "/CatHouseTheme.asset";
         public const string LootTablePath = PowerUpFolder + "/DefaultLoot.asset";
         public const string PlayerConfigPath = "Assets/_Project/ScriptableObjects/Config/PlayerConfig.asset";
@@ -38,6 +41,7 @@ namespace PatiPatlatma.Editor.AssetGeneration
         private const int MapObjectSortingOrder = 2;
         private const int PowerUpSortingOrder = 3;
         private const int PlayerSortingOrder = 10;
+        private const int EnemySortingOrder = 9;
 
         // Sınıf düzeni korunan boş test haritası: oyuncu (1,11)'de, 11. satır sütunsuz koridor.
         public const string TestLayout =
@@ -59,15 +63,15 @@ namespace PatiPatlatma.Editor.AssetGeneration
             "WWWWWWWWWWWWWWW\n" +
             "WP_.........a.W\n" +
             "W_#.#.#.#.#.#.W\n" +
-            "W.....o.......W\n" +
+            "W.....o......1W\n" +
             "W.#.#.#.#.#.#.W\n" +
             "W..b....F...o.W\n" +
             "W.#.#.#x#.#.#.W\n" +
-            "W.o.....x....bW\n" +
+            "W.o.....x..3.bW\n" +
             "W.#.#.#.#.#.#.W\n" +
-            "W.......o.....W\n" +
+            "W1......o.....W\n" +
             "W.#.#.#.#.#.#_W\n" +
-            "W.a.........__W\n" +
+            "W.a....2....__W\n" +
             "WWWWWWWWWWWWWWW";
 
         [MenuItem("Tools/Cat Bomber/Generate Level Assets", priority = 23)]
@@ -76,10 +80,14 @@ namespace PatiPatlatma.Editor.AssetGeneration
             foreach (var folder in new[] { "Assets/_Project/Prefabs/Player", MapObjectPrefabFolder, "Assets/_Project/Prefabs/PowerUps", PowerUpFolder + "/Effects", LevelFolder })
                 Directory.CreateDirectory(folder);
 
+            Directory.CreateDirectory(EnemyPrefabFolder);
+            Directory.CreateDirectory(EnemyDataFolder);
+
             var loot = CreateLootTable(CreatePowerUps());
             var theme = CreateTheme();
-            CreateLevel(TestLevelId, "Test Odası", theme, TestLayout, density: 0f, seed: 0, time: 0f, loot);
-            CreateLevel(FirstLevelId, "Oturma Odası", theme, FirstLayout, density: 0.45f, seed: 7, time: 180f, loot);
+            var enemies = CreateEnemies();
+            CreateLevel(TestLevelId, "Test Odası", theme, TestLayout, density: 0f, seed: 0, time: 0f, loot, enemies); // haritada rakam yok: düşman doğmaz, testler listeyi kullanır
+            CreateLevel(FirstLevelId, "Oturma Odası", theme, FirstLayout, density: 0.45f, seed: 7, time: 180f, loot, enemies);
 
             AssetDatabase.SaveAssets();
             Debug.Log("[AssetGen] Oyuncu, harita objeleri, power-up'lar, tema ve bölümler üretildi.");
@@ -203,20 +211,98 @@ namespace PatiPatlatma.Editor.AssetGeneration
             return AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath).GetComponent<Player>();
         }
 
-        private static DirectionalFrames Frames(IReadOnlyDictionary<string, Sprite> sprites, string dir) => new()
+        private static DirectionalFrames Frames(IReadOnlyDictionary<string, Sprite> sprites, string dir, string sheet = "Cat") => new()
         {
-            idle = sprites[$"Cat_{dir}_Idle"],
-            walk = new[] { sprites[$"Cat_{dir}_Walk1"], sprites[$"Cat_{dir}_Idle"], sprites[$"Cat_{dir}_Walk2"], sprites[$"Cat_{dir}_Idle"] },
+            idle = sprites[$"{sheet}_{dir}_Idle"],
+            walk = new[] { sprites[$"{sheet}_{dir}_Walk1"], sprites[$"{sheet}_{dir}_Idle"], sprites[$"{sheet}_{dir}_Walk2"], sprites[$"{sheet}_{dir}_Idle"] },
         };
 
         private static PlayerConfig LoadOrCreatePlayerConfig() => (PlayerConfig)LoadOrCreate(PlayerConfigPath, typeof(PlayerConfig));
 
+        // ---------- Düşmanlar ----------
+
+        /// <summary>Düşman listesi; sıra, haritadaki '1', '2', '3' rakamlarına karşılık gelir.</summary>
+        private static EnemyData[] CreateEnemies()
+        {
+            var yarn = GameplayAssetGenerator.LoadBombData().FirstOrDefault(b => b.name == "YarnBomb");
+
+            var robot = CreateEnemy<WandererEnemy>("RobotVacuum", "Robot Süpürge", RobotFrames(), d => d.EditorConfigure("Robot Süpürge", null, speed: 2.5f, detection: 0, score: 100));
+            var dog = CreateEnemy<ChaserEnemy>("Dog", "Köpek", DirectionalSheet("Dog"), d => d.EditorConfigure("Köpek", null, speed: 2.8f, detection: 6, score: 200, chaseMultiplier: 1.4f));
+            var rival = CreateEnemy<BomberEnemy>("RivalCat", "Rakip Kedi", DirectionalSheet("RivalCat"), d => d.EditorConfigure("Rakip Kedi", null, speed: 3.2f, detection: 7, score: 300, bomb: yarn, bombExplosionRange: 2, cooldown: 3.5f));
+            return new[] { robot, dog, rival };
+        }
+
+        private readonly struct EnemyFrames
+        {
+            public readonly DirectionalFrames Down, Up, Side;
+            public readonly Sprite Dead;
+
+            public EnemyFrames(DirectionalFrames down, DirectionalFrames up, DirectionalFrames side, Sprite dead)
+            {
+                Down = down;
+                Up = up;
+                Side = side;
+                Dead = dead;
+            }
+        }
+
+        private static IReadOnlyDictionary<string, Sprite> SheetSprites(string sheet, string category = "Characters") =>
+            AssetDatabase.LoadAllAssetsAtPath($"Assets/_Project/Sprites/{category}/{sheet}.png").OfType<Sprite>().ToDictionary(s => s.name);
+
+        private static EnemyFrames DirectionalSheet(string sheet)
+        {
+            var s = SheetSprites(sheet);
+            return new EnemyFrames(Frames(s, "Down", sheet), Frames(s, "Up", sheet), Frames(s, "Side", sheet), s[$"{sheet}_Down_Dead"]);
+        }
+
+        private static EnemyFrames RobotFrames()
+        {
+            var s = SheetSprites("RobotVacuum");
+            var frames = new DirectionalFrames { idle = s["RobotVacuum_Move1"], walk = new[] { s["RobotVacuum_Move1"], s["RobotVacuum_Move2"] } };
+            return new EnemyFrames(frames, frames, frames, s["RobotVacuum_Dead"]);
+        }
+
+        private static EnemyData CreateEnemy<T>(string id, string displayName, EnemyFrames frames, System.Action<EnemyData> configure) where T : Enemy
+        {
+            string prefabPath = $"{EnemyPrefabFolder}/{id}.prefab";
+            var go = new GameObject(id);
+            try
+            {
+                var renderer = go.AddComponent<SpriteRenderer>();
+                renderer.sprite = frames.Down.idle;
+                renderer.sortingOrder = EnemySortingOrder;
+                var enemy = go.AddComponent<T>(); // GridMover RequireComponent ile eklenir
+                go.AddComponent<CharacterAnimator>().Configure(enemy, frames.Down, frames.Up, frames.Side, frames.Dead);
+                PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+            }
+
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath).GetComponent<T>();
+            var data = (EnemyData)LoadOrCreate($"{EnemyDataFolder}/{id}.asset", typeof(EnemyData));
+            configure(data);
+
+            // Veri ↔ prefab çift yönlü bağ: veri prefab'ı üretir, prefab da sahneye elle sürüklenirse kendi verisini bilir.
+            var dataSo = new SerializedObject(data);
+            dataSo.FindProperty("prefab").objectReferenceValue = prefab;
+            dataSo.ApplyModifiedPropertiesWithoutUndo();
+            var prefabSo = new SerializedObject(prefab);
+            prefabSo.FindProperty("data").objectReferenceValue = data;
+            prefabSo.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorUtility.SetDirty(data);
+            EditorUtility.SetDirty(prefab);
+            return data;
+        }
+
         // ---------- Bölümler ----------
 
-        private static void CreateLevel(string id, string displayName, LevelTheme theme, string layout, float density, int seed, float time, LootTable loot)
+        private static void CreateLevel(string id, string displayName, LevelTheme theme, string layout, float density, int seed, float time, LootTable loot, EnemyData[] enemies)
         {
             var level = (LevelData)LoadOrCreate($"{LevelFolder}/{id}.asset", typeof(LevelData));
-            level.EditorConfigure(displayName, theme, layout, density, seed, safe: 2, time, loot, GameplayAssetGenerator.LoadBombData());
+            level.EditorConfigure(displayName, theme, layout, density, seed, safe: 2, time, loot, GameplayAssetGenerator.LoadBombData(), enemies);
             level.ParseLayout(); // geçersiz harita üretim anında yakalansın
             EditorUtility.SetDirty(level);
         }
