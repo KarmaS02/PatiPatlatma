@@ -78,6 +78,8 @@ namespace PatiPatlatma.Editor.AssetGeneration.SpriteDefinitions
             SideIdle,
             WithRows(SideIdle, (14, "..kook...kook..."), (15, "..kcck....kk....")),
             WithRows(SideIdle, (14, "...kook...kook.."), (15, "....kk....kcck..")),
+            // Bayılma: kapalı gözler, açık ağız
+            WithRows(DownIdle, (6, ".kooooooooooook."), (7, ".kokkooooookkok."), (9, ".kccccckkccccck.")),
         };
 
         private static readonly IReadOnlyList<string> Labels = new[]
@@ -85,6 +87,7 @@ namespace PatiPatlatma.Editor.AssetGeneration.SpriteDefinitions
             "Down_Idle", "Down_Walk1", "Down_Walk2",
             "Up_Idle", "Up_Walk1", "Up_Walk2",
             "Side_Idle", "Side_Walk1", "Side_Walk2",
+            "Down_Dead",
         };
 
         public override string AssetName => "Cat";

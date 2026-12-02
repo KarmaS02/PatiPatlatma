@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using PatiPatlatma.Bombs;
 using PatiPatlatma.Data;
 using PatiPatlatma.Editor.AssetGeneration;
 using PatiPatlatma.Entities;
@@ -41,6 +42,7 @@ namespace PatiPatlatma.Editor.LevelTools
             SceneScaffolding.CreatePixelPerfectCamera(center);
             SceneScaffolding.CreateGlobalLight();
             SceneScaffolding.CreateGlobalVolume();
+            BuildSystems();
             BuildPlayer(gridManager);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -103,14 +105,24 @@ namespace PatiPatlatma.Editor.LevelTools
 
             var player = go.AddComponent<Player>(); // GridMover RequireComponent ile eklenir
             player.SetConfig(LoadOrCreatePlayerConfig());
+            player.SetBombTypes(GameplayAssetGenerator.LoadBombData());
 
             var sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/_Project/Sprites/Characters/Cat.png")
                 .OfType<Sprite>().ToDictionary(s => s.name);
             var animator = go.AddComponent<CharacterAnimator>();
-            animator.Configure(player, Frames(sprites, "Down"), Frames(sprites, "Up"), Frames(sprites, "Side"));
+            animator.Configure(player, Frames(sprites, "Down"), Frames(sprites, "Up"), Frames(sprites, "Side"), sprites["Cat_Down_Dead"]);
             renderer.sprite = sprites["Cat_Down_Idle"];
 
             EditorUtility.SetDirty(go);
+        }
+
+        /// <summary>Sahne servisleri: patlama ve bomba fabrikası (GridManager'dan sonra Awake olurlar).</summary>
+        private static void BuildSystems()
+        {
+            var systems = new GameObject("Systems");
+            systems.AddComponent<ExplosionService>()
+                .Configure(AssetDatabase.LoadAssetAtPath<FlameSpriteLibrary>(GameplayAssetGenerator.FlameLibraryPath));
+            systems.AddComponent<BombFactory>();
         }
 
         private static DirectionalFrames Frames(IReadOnlyDictionary<string, Sprite> sprites, string dir) => new()

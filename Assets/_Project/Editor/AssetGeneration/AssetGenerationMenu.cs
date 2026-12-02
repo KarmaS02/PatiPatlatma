@@ -27,6 +27,7 @@ namespace PatiPatlatma.Editor.AssetGeneration
         {
             GenerateSprites();
             TileAssetGenerator.Generate();
+            GameplayAssetGenerator.Generate();
         }
 
         [MenuItem(Root + "Generate Tiles", priority = 21)]

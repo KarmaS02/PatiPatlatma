@@ -1,4 +1,5 @@
 using PatiPatlatma.Core.Services;
+using PatiPatlatma.Interfaces;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -28,10 +29,18 @@ namespace PatiPatlatma.Grid
             _unityGrid = GetComponent<UnityEngine.Grid>();
             Model = new GridModel(width, height);
             ReadSolidTerrain();
+            Model.OccupantMoved += DispatchStepTriggers;
             ServiceLocator.Register(this);
         }
 
         private void OnDestroy() => ServiceLocator.Unregister(this);
+
+        /// <summary>Bir işgalci yeni hücreye girdiğinde o hücredeki IStepTrigger'ları (kapan, power-up, kapı) haberdar eder.</summary>
+        private void DispatchStepTriggers(IGridOccupant mover, GridPosition from, GridPosition to)
+        {
+            foreach (var trigger in Model.GetOccupants<IStepTrigger>(to))
+                if (!ReferenceEquals(trigger, mover)) trigger.OnEntered(mover);
+        }
 
         public void Configure(int newWidth, int newHeight, Tilemap solid)
         {

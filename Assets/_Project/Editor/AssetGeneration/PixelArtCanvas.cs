@@ -78,6 +78,39 @@ namespace PatiPatlatma.Editor.AssetGeneration
             }
         }
 
+        /// <summary>Eksenlere hizalı elips (merkez ve yarıçaplar piksel cinsinden).</summary>
+        public void FillEllipse(float cx, float cy, float rx, float ry, Color32 color)
+        {
+            for (int y = 0; y < Height; y++)
+            for (int x = 0; x < Width; x++)
+            {
+                float dx = (x + 0.5f - cx) / rx, dy = (y + 0.5f - cy) / ry;
+                if (dx * dx + dy * dy <= 1f) SetPixel(x, y, color);
+            }
+        }
+
+        /// <summary>Bresenham çizgisi (uçlar dahil).</summary>
+        public void DrawLine(int x0, int y0, int x1, int y1, Color32 color)
+        {
+            int dx = Math.Abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+            int dy = -Math.Abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+            int err = dx + dy;
+            while (true)
+            {
+                SetPixel(x0, y0, color);
+                if (x0 == x1 && y0 == y1) break;
+                int e2 = 2 * err;
+                if (e2 >= dy) { err += dy; x0 += sx; }
+                if (e2 <= dx) { err += dx; y0 += sy; }
+            }
+        }
+
+        /// <summary>Yalnızca opak piksellerin rengini değiştirir (ör. bir şeklin içine desen çizmek için).</summary>
+        public void SetPixelIfOpaque(int x, int y, Color32 color)
+        {
+            if (InBounds(x, y) && !IsTransparent(x, y)) SetPixel(x, y, color);
+        }
+
         /// <summary>
         /// Karakter matrisini (satır = y) palete göre çizer. '.' saydamdır ve alttaki pikseli değiştirmez.
         /// </summary>
