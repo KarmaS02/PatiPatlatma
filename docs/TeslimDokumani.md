@@ -166,10 +166,17 @@ Ev sahibi yetkilidir; maçın tek doğru kopyası ondadır.
 
 | Paket | Sayı | Kapsam |
 |---|---|---|
-| EditMode | 4 | `ServiceLocator`: kayıt ve çözme, kayıtsız servis hatası, çift kayıt hatası, kayıt silme |
-| PlayMode | 1 | Boot sahnesi → Arena sahnesi açılır, menü gösterilir, kamera pixel-perfect ayarlıdır |
+| EditMode – `PlayerRulesTests` | 10 | Kalkan, dokunulmazlık, eleme puanı, ezilme, güçlendirme sınırları, kalp, 7 güçlendirmenin aynı `Apply` çağrısıyla uygulanması (çok biçimlilik), lanet süresi, lanet kapalıyken düşmemesi |
+| EditMode – `ExplosionTests` | 6 | Alevin duvarda / kutuda durması, kutu kırma, alevdeki kedinin can kaybı, zincirleme patlama, yumak hakkı ve hücre başına tek yumak |
+| EditMode – `MatchFlowTests` | 5 | Son kalan kazanır, şampiyonluk ve `RoundOver` olayı, yeni turda sıfırlama, ani ölüm, geri sayımda hareketsizlik |
+| EditMode – `RoomMechanicsTests` | 8 | Su kayması, tünel ışınlanması, tünele yumak konmaması, yürüyen bandın kediyi ve yumağı taşıması, 3 lanet (Ters, Yasak, Otomatik) |
+| EditMode – `BotAndInputTests` | 6 | Tehlike haritası ve zincir zamanlaması, botun kendi yumağından kaçması, maç ortasında girdinin bota devredilmesi (`IInputSource`), 4 zorluk seviyesi, LAN harita kodlama/çözme |
+| EditMode – `ServiceLocatorTests` | 4 | Kayıt ve çözme, kayıtsız servis hatası, çift kayıt hatası, kayıt silme |
+| PlayMode – `BootSceneTests` | 1 | Boot sahnesi → Arena sahnesi açılır, menü gösterilir, kamera pixel-perfect ayarlıdır |
 
-Unity Test Runner'dan (`Window > General > Test Runner`) çalıştırılır.
+Toplam 40 test (39 EditMode + 1 PlayMode), hepsi geçiyor. Unity Test Runner'dan (`Window > General > Test Runner`) çalıştırılır.
+
+Oyun testleri `Tests/EditMode/Arena/ArenaTestKit.cs` ile kurulur: klavye yerine `ScriptedInput` (bir `IInputSource`) kullanılır, harita metinden oluşturulur ve maç saniye saniye ilerletilir. Böylece ekran açmadan oyun kuralları denetlenir; bu, model ile görünümün ayrı olmasının sağladığı bir kazançtır.
 
 **Derlenmiş oyunda elle doğrulananlar:**
 
@@ -184,7 +191,7 @@ Unity Test Runner'dan (`Window > General > Test Runner`) çalıştırılır.
 
 ## 5. Bilinen sınırlamalar
 
-- **Testler az.** Eski sürümün testleri o sürümle birlikte kaldırıldı. Pati Arena'nın oyun kuralları (patlama, güçlendirme, bot kararları) şu an otomatik testle değil, elle oynanarak doğrulandı.
+- **Arayüz ve LAN otomatik test edilmiyor.** Oyun kuralları, bot ve harita kodlaması testli; menü ekranları ve ağ bağlantısı elle oynanarak doğrulandı.
 - **LAN yalnızca aynı ağda çalışır.** İnternet üzerinden oynama yoktur. LAN iki ayrı bilgisayarda henüz denenmedi; aynı bilgisayarda iki kopya ile doğrulandı.
 - **`ServiceLocator` şu an kullanılmıyor.** Önceki sürümden kaldı; `GameBootstrap` yalnızca açılışta sıfırlar. Pati Arena servislerini `ArenaApp` üzerinden birbirine bağlar.
 - **Kısayollar oyunu Gezgin üzerinden açar.** Unity 6000.6.11f1 oynatıcısı Windows kısayolundan (.lnk) doğrudan açıldığında başlangıçta gizli pencerede takılıyor. Kurulumun kısayolları bu yüzden oyunu `explorer.exe` ile açar; bu exe'ye çift tıklamakla aynıdır.
