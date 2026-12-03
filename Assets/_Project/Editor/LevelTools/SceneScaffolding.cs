@@ -1,16 +1,14 @@
 using PatiPatlatma.Core;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace PatiPatlatma.Editor.LevelTools
 {
-    /// <summary>Her oyun sahnesinin ortak görsel iskeleti: pixel-perfect kamera, global 2D ışık, post-process hacmi.</summary>
+    /// <summary>Sahnelerin ortak görsel iskeleti: pixel-perfect kamera ve global 2D ışık.</summary>
     public static class SceneScaffolding
     {
-        public const string VolumeProfilePath = "Assets/_Project/Settings/GameVolumeProfile.asset";
-        public static readonly Color32 BackgroundColor = new(0x3A, 0x2E, 0x3F, 0xFF);
+        /// <summary>Kedi evi duvar kâğıdı rengi (referans: #f4e7cf).</summary>
+        public static readonly Color32 BackgroundColor = new(0xf4, 0xe7, 0xcf, 0xff);
 
         public static Camera CreatePixelPerfectCamera(Vector3 lookAt)
         {
@@ -27,7 +25,7 @@ namespace PatiPatlatma.Editor.LevelTools
             cam.allowDynamicResolution = false;
 
             var data = go.AddComponent<UniversalAdditionalCameraData>();
-            data.renderPostProcessing = true;
+            data.renderPostProcessing = false;
             data.antialiasing = AntialiasingMode.None;
 
             var ppc = go.AddComponent<PixelPerfectCamera>();
@@ -48,14 +46,6 @@ namespace PatiPatlatma.Editor.LevelTools
             light.intensity = 1f;
             light.color = new Color32(0xFF, 0xF6, 0xEA, 0xFF);
             return light;
-        }
-
-        public static Volume CreateGlobalVolume()
-        {
-            var volume = new GameObject("Global Volume").AddComponent<Volume>();
-            volume.isGlobal = true;
-            volume.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(VolumeProfilePath);
-            return volume;
         }
     }
 }

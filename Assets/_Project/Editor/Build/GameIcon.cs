@@ -16,7 +16,7 @@ namespace PatiPatlatma.Editor.Build
         public const string IconPath = "Assets/_Project/Art/Icon/PatiArenaIcon.png";
         private const int Size = 256;
 
-        [MenuItem("Pati Patlatma/Derleme/Oyun simgesini üret")]
+        [MenuItem("Pati Arena/Oyun simgesini üret")]
         public static void Apply()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(IconPath));

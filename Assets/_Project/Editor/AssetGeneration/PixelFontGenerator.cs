@@ -114,7 +114,7 @@ namespace PatiPatlatma.Editor.AssetGeneration
             }
         }
 
-        [MenuItem("Tools/Cat Bomber/Generate Pixel Font", priority = 24)]
+        [MenuItem("Pati Arena/Piksel yazı tipini üret")]
         public static TMP_FontAsset Generate()
         {
             Directory.CreateDirectory(Folder);

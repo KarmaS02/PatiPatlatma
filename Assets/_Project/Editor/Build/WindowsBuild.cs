@@ -20,7 +20,7 @@ namespace PatiPatlatma.Editor.Build
             "Assets/_Project/Scenes/Arena.unity",
         };
 
-        [MenuItem("Tools/Cat Bomber/Build Windows x64", priority = 100)]
+        [MenuItem("Pati Arena/Windows derlemesi al", priority = 100)]
         public static void BuildFromMenu() => Build(DefaultOutput);
 
         /// <summary>-executeMethod girişi; "-buildOutput yol" verilirse onu kullanır.</summary>

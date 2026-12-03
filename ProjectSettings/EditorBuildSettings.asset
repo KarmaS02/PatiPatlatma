@@ -11,17 +11,5 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Arena.unity
     guid: a9b3ef58189f0c845b9a4cd41d51de00
-  - enabled: 1
-    path: Assets/_Project/Scenes/MainMenu.unity
-    guid: af460e7ba3377fc489358b6e9db90ff3
-  - enabled: 1
-    path: Assets/_Project/Scenes/Gameplay.unity
-    guid: cc7ffba6b5e26134c90a2fdad93f9da9
-  - enabled: 1
-    path: Assets/_Project/Scenes/Level_Test.unity
-    guid: 52fdc41ca5def324e83b2c1e0a31da71
-  - enabled: 1
-    path: Assets/_Project/Scenes/Level_01.unity
-    guid: 451d9c7b5abf6ca4585f3baceeebe672
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

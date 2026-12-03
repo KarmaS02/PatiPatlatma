@@ -2,7 +2,6 @@ using System.Collections;
 using NUnit.Framework;
 using PatiPatlatma.Arena;
 using PatiPatlatma.Core;
-using PatiPatlatma.GameFlow;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -12,12 +11,6 @@ namespace PatiPatlatma.Tests.PlayMode
 {
     public class BootSceneTests
     {
-        [TearDown]
-        public void TearDown()
-        {
-            if (GameManager.Instance != null) Object.DestroyImmediate(GameManager.Instance.gameObject);
-        }
-
         [UnityTest]
         public IEnumerator BootScene_Boots_ThenArenaHasPixelPerfectCamera()
         {

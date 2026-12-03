@@ -24,6 +24,7 @@ namespace PatiPatlatma.Arena.Art
 
         public static ThemeArt Theme(string id)
         {
+            if (_themes != null && _themes["salon"].Wall == null) _themes = null; // sprite'lar yok edildiyse yeniden çiz
             _themes ??= new Dictionary<string, ThemeArt>
             {
                 ["salon"] = new() { Floor = new[] { Planks(0, "#c99560", "#a8733f", "#dcab74").ToSprite(), Planks(1, "#c99560", "#a8733f", "#dcab74").ToSprite() }, Wall = Post(false).ToSprite(), Edge = Post(true).ToSprite() },
