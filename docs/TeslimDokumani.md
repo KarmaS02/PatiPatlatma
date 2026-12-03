@@ -1,10 +1,10 @@
-# Pati Patlatma — Teslim Dokümanı
+# Pati Arena — Teslim Dokümanı
 
-Kedi temalı, grid tabanlı, 2D top-down bir bomba oyunu. Oyun Unity 6000.6.11f1 (URP 2D) ile Windows x64 için geliştirildi.
+Kedi temalı, ızgara tabanlı, 2D yukarıdan bakışlı bir arena oyunu. 1-2 kişi aynı bilgisayarda botlara karşı ya da 4 kişiye kadar yerel ağda (LAN) oynanır. Oyun Unity 6000.6.11f1 (URP 2D) ile Windows x64 için geliştirildi.
 
-Proje bir nesne yönelimli programlama dersi için hazırlandı. Amaç, oyunun kendisi kadar temiz bir mimari kurmaktı.
+Proje bir nesne yönelimli programlama dersi için hazırlandı. Oyun, tarayıcıda çalışan bir referans sürümün (JavaScript) C#'a çevrilmiş hâlidir; kurallar, çizimler ve bot davranışı aslına sadık kalınarak taşındı.
 
-Bütün görseller (piksel sanat sprite'lar, karolar, arayüz, piksel yazı tipi), sesler, müzikler ve bölümler **koddan üretilir**. Projede dışarıdan alınmış bir varlık yoktur.
+Bütün görseller (12 kedi, 6 süs, 5 oda, güçlendirmeler, arayüz) ve sesler çalışırken **koddan üretilir**. Projede dışarıdan alınmış bir görsel ya da ses dosyası yoktur. Tek hazır varlık, yine koddan üretilmiş piksel yazı tipidir (`Fonts/PatiPixel`).
 
 Sınıf diyagramları: [SinifDiyagrami.md](SinifDiyagrami.md)
 
@@ -14,36 +14,38 @@ Sınıf diyagramları: [SinifDiyagrami.md](SinifDiyagrami.md)
 
 | | |
 |---|---|
-| Amaç | Bölümdeki bütün düşmanları bomba ile bayıltmak. Süre bitmeden ya da canlar tükenmeden. |
-| Bölümler | 1. **Oturma Odası** (180 sn), 2. **Mutfak** (170 sn), 3. **Çatı Katı** (160 sn) |
-| Düşmanlar | Robot süpürge (rastgele gezer), Köpek (görünce kovalar), Rakip kedi (bomba koyar ve kaçar) |
-| Bombalar | Yün yumağı (standart), Buz balığı (dondurur), Delici bomba (kutuları delip geçer), Fare kapanı (üstüne basınca patlar) |
-| Power-up | Hız, menzil, bomba sayısı, kalkan, tekme |
-| Harita nesneleri | Kırılabilir kutu, zincirleme patlayan süt kutusu, kırılmaz koltuk ve kitaplık, eşli kedi kapıları (ışınlanma) |
-| Skor | Kutu 10, power-up 50, düşman 100/200/300, bölüm sonu 500 ve kalan her saniye için 5 puan. En yüksek skor kalıcıdır. |
-| Can | 3 can. Ölünce bölüm başında kısa bir dokunulmazlıkla yeniden doğulur. |
+| Amaç | Yumak bırak, kutuları dağıt, rakipleri patlamaya yakala. Son ayakta kalan kedi turu alır; belirlenen sayıda turu ilk alan maçı kazanır. |
+| Oyuncular | 4 koltuk. 1 ya da 2 kişi aynı klavyede, boş koltuklarda bot. LAN'da misafirler boş koltuklara oturur. |
+| Kediler | 12 kedi, 6 süs (aksesuar). Her koltuk kendi kedisini ve süsünü seçer. |
+| Botlar | 4 seviye: Kolay, Normal, Zor, Usta. |
+| Odalar | **Salon** (klasik), **Mutfak** (kaygan su: suya basan kedi bir şeye çarpana kadar kayar), **Bahçe** (kedi tünelleri: aynı renkli tünele giren öbür uçtan çıkar), **Çatı katı** (karanlık: yalnızca kedilerin ve yumakların çevresi aydınlık), **Çamaşırhane** (yürüyen bant: kedileri ve yumakları ok yönünde taşır). İstenirse her tur sıradaki odaya geçilir. |
+| Güçlendirmeler | Yumak (aynı anda bir yumak daha), Menzil (patlama bir kare uzar), Balık (hız), Kalp (bir can), Kalkan (bir vuruşu emer), Tekme (yumağı ittirme), Tüy yumağı (8 sn rastgele lanet: ters yön, uyuşukluk, yumak yok ya da hapşırık). |
+| Ani ölüm | Süre dolunca oda dışarıdan içeri doğru sarmal biçimde duvarla dolar; duvarın altında kalan kedi elenir. |
+| Ayarlanabilir kurallar | Maçı kazanmak için 1 / 3 / 5 tur, başlangıç canı 1 / 2 / 3, ani ölüme kadar 60 / 90 / 120 sn, güçlendirme sıklığı Az / Normal / Bol, lanetli tüy yumağı açık / kapalı. |
 
 **Kontroller**
 
 | Tuş | İşlev |
 |---|---|
-| WASD / Ok tuşları | Hareket |
-| Boşluk | Bomba koy |
-| Q / Tab | Bomba türü değiştir |
-| Esc | Duraklat / devam et |
-| Enter, oklar | Menülerde gezinme |
-
-Gamepad de desteklenir.
+| WASD + Boşluk | 1. oyuncu: hareket + yumak bırak |
+| Yön tuşları + Enter | 2. oyuncu: hareket + yumak bırak |
+| P / Esc | Duraklat / devam et |
+| M | Sesi aç / kapat |
+| Fare | Menüler |
 
 ---
 
 ## 2. Çalıştırma
 
-**Hazır derleme**
+**Kurulum dosyası (önerilen)**
 
-`Builds/Windows/PatiPatlatma.exe` dosyasını çalıştırın. Bu dosyayla aynı klasördeki `PatiPatlatma_Data`, `MonoBleedingEdge`, `D3D12`, `UnityPlayer.dll` ve `UnityCrashHandler64.exe` birlikte dağıtılmalıdır.
+`Builds/Installer/PatiArena_Setup.exe` çalıştırılır. Türkçe kurulum sihirbazı oyunu kurar, masaüstüne ve Başlat menüsüne "Pati Arena" kısayolu koyar ve LAN için Windows Güvenlik Duvarı izni ekler. Ayarlar > Uygulamalar'dan normal bir program gibi kaldırılır.
 
-`PatiPatlatma_BackUpThisFolder_ButDontShipItWithYourGame` klasörü dağıtıma dahil edilmez.
+Kurulum dosyası imzasız olduğu için Windows "Bilgisayarınız korundu" uyarısı gösterebilir: "Ek bilgi" > "Yine de çalıştır".
+
+**Zip**
+
+`Builds/PatiArena.zip` açılır ve klasördeki `PatiPatlatma.exe` çalıştırılır. Klasördeki diğer dosyalar (`PatiPatlatma_Data`, `MonoBleedingEdge`, `D3D12`, `UnityPlayer.dll`, ...) exe ile birlikte durmalıdır.
 
 **Editörden**
 
@@ -52,129 +54,111 @@ Gamepad de desteklenir.
 
 **Yeniden derleme**
 
-Unity menüsünden `Tools > Cat Bomber > Build Windows x64` seçilir. Komut satırından derlemek için:
+Unity'nin üst menüsünde **Pati Arena** altında:
+
+| Menü | İşlev |
+|---|---|
+| Windows derlemesi al | `Builds/Windows/PatiPatlatma.exe` üretir. Derlemeye yalnızca Boot ve Arena sahneleri girer. Pencere 1440×810 açılır (480×270 piksel çözünürlüğün tam 3 katı). |
+| Sahneleri kur (Boot + Arena) | İki sahneyi koddan baştan kurar ve derleme listesine ekler. |
+| Oyun simgesini üret | Menüdeki turuncu kediden 256×256 simge üretir. |
+| Piksel yazı tipini üret | `PatiPixel` yazı tipini koddan üretir. |
+
+Kurulum dosyası, Windows derlemesi alındıktan sonra Inno Setup 6 ile üretilir:
 
 ```
-unity build --target StandaloneWindows64 --execute-method PatiPatlatma.Editor.Build.WindowsBuild.Perform --output Builds/Windows/PatiPatlatma.exe
+ISCC.exe Installer\PatiArena.iss
 ```
-
-Derlemeye yalnızca Boot, MainMenu ve Gameplay sahneleri girer. Pencere 1440×810 boyutunda açılır; bu, 480×270 piksel sanat çözünürlüğünün tam 3 katıdır.
-
-**Varlıkları yeniden üretme**
-
-`Tools > Cat Bomber > Generate All Assets` şunları baştan üretir:
-
-- sprite'lar
-- karolar
-- prefab'lar
-- bölümler
-- yazı tipi
-- sesler
-- arayüz
-- sprite atlasları
-
-Tek istisna `Assets/_Project/Audio/Mixers/GameMixer.mixer` dosyasıdır. Unity, mikser grubu oluşturmayı koddan izin vermez; bu yüzden mikser (Master → Music, SFX, UI grupları) editörde elle oluşturuldu. Üretici, ses kaynaklarını bu gruplara bağlar.
 
 ---
 
 ## 3. Mimari özeti
 
-### 3.1 Katmanlar ve klasörler
+### 3.1 Klasörler
 
 ```
 Assets/_Project/
-  Scripts/            (Game.Runtime derlemesi)
-    Core/             ServiceLocator, olay kanalları (Events), oyun durumları (States), skor/süre/can (Session)
-    Grid/             GridModel (tek doğruluk kaynağı), GridManager, Pathfinding
-    Entities/         GridEntity → Character → Player / Enemy (+ AI durumları ve stratejileri)
-    Bombs/            Bomb hiyerarşisi, patlama desenleri ve etkileri, ExplosionService, BombFactory
-    MapObjects/       Duvar, kutu, süt kutusu, kapı
-    PowerUps/         PowerUp, PowerUpEffect (ScriptableObject stratejileri), PowerUpFactory
-    Level/            LevelLayout (metin harita ayrıştırıcı), LevelBuilder, LevelLoader
-    GameFlow/         GameManager, LevelSession, LevelFeedback
-    UI/               UIScreen tabanı, ekranlar, ScreenRouter
-    Audio/            AudioService, SoundLibrary
-    FX/               CameraShake
-    Data/             ScriptableObject veri sınıfları (BombData, EnemyData, LevelData, LevelCatalog, ...)
-  Editor/             (Game.Editor) varlık üreticileri, ses sentezleyici, sprite atlas ve derleme betikleri
-  Tests/EditMode      saf mantık testleri
-  Tests/PlayMode      sahne içi davranış testleri
+  Scripts/Core/          GameBootstrap (açılış), GameConstants, ServiceLocator
+  Scripts/Arena/
+    Model/               Match, Board, Player, Bomb, Flame, Tile, FloorSpecial, PowerUp, ExplosionSystem, kurallar ve oda tanımları
+    AI/                  BotBrain, BotPathing (tehlike haritası, BFS, kaçış), Difficulty
+    Input/               KeyboardInput
+    Net/                 NetSession, NetHost / NetClient (TCP), NetDiscovery (UDP), mesaj sınıfları
+    View/                BoardView (karolar, kediler, yumaklar, alevler), DarknessOverlay
+    UI/                  ArenaUI, UIFactory, ArenaScreen ve ekranlar, künye paneli
+    Art/                 PixelGrid, CatArt, TileArt, IconArt, ActorArt (koddan piksel çizim)
+    Audio/               ArenaAudio (sesleri çalışırken sentezler)
+    App/                 ArenaApp (sahnedeki tek giriş bileşeni)
+  Editor/                derleme, simge, sahne kurucu, yazı tipi üreteci
+  Scenes/                Boot, Arena
+  Tests/                 EditMode ve PlayMode testleri
+Installer/               Inno Setup kurulum betiği
 ```
 
-### 3.2 OOP ilkeleri
+Akış: `Boot` sahnesi açılır → `GameBootstrap` `Arena` sahnesini yükler → `ArenaApp` kedi evi menüsünü gösterir → oda, kedi ve kural seçimi → maç.
 
-**Soyutlama.** Patlama sistemi hücredeki nesnelerin somut türünü bilmez; yalnızca `IExplodable`, `IDamageable` ve `IFreezable` çağırır. Arayüz kodu yalnızca `IGameCommands` görür.
+### 3.2 Model ve görünüm ayrımı
+
+Oyun kuralları (`Match`, `Board`, `Player`, `ExplosionSystem`, botlar) Unity bileşeni olmayan yalın C# sınıflarıdır. Görsel hiçbir nesne bilmezler. `BoardView` her karede modeli okuyup ekrana çizer, arayüz de modelin olaylarını dinler.
+
+Bu ayrım sayesinde LAN misafiri, kendi ekranında modeli çalıştırmadan ev sahibinden gelen durumu aynı `BoardView` ile çizer.
+
+### 3.3 OOP ilkeleri
+
+**Soyutlama.** Patlama ve hareket kodu hücredeki karonun ya da zemin özelliğinin somut türünü bilmez. `Tile.StopsFlame`, `FloorSpecial.AllowsBomb` gibi soyut üyeleri kullanır. Model, bir kediyi kimin yönettiğini de bilmez; yalnızca `IInputSource` arayüzünü çağırır.
 
 **Kalıtım.**
 
-- `GridEntity` → `Character` → `Player` / `Enemy` → `Wanderer` / `Chaser` / `BomberEnemy`
-- `Bomb` → `FusedBomb` → `Standard` / `Ice` / `PiercingBomb`, ayrıca `Mine`
-- `MapObject` → duvar / kutu / süt kutusu / kapı
-- `UIScreen` → dört ekran
-- `GameState` → altı durum
+- `Tile` → `Wall`, `Crate`
+- `FloorSpecial` → `Water`, `Tunnel`, `Conveyor`
+- `PowerUp` → `BombUp`, `RangeUp`, `SpeedUp`, `Heal`, `Shield`, `Kick`, `Curse`, `RemotePowerUp`
+- `ArenaScreen` → 9 ekran ve `ResultScreen` → `RoundScreen`, `MatchScreen`
 
-**Çok biçimlilik.** Aynı `OnExplosionHit` çağrısı farklı sonuçlar doğurur:
+**Çok biçimlilik.**
 
-- bomba zincirleme patlar
-- kutu kırılır ve power-up düşürür
-- süt kutusu kendi menziliyle patlar
-- duvar alevi durdurur
+- Kedi güçlendirmenin üstüne yürüdüğünde aynı `powerUp.Apply(player, rules)` çağrısı, türüne göre yumak, menzil, hız, can, kalkan, tekme ya da lanet verir.
+- Aynı `player.Input.Read(...)` çağrısı klavyeden okur (`KeyboardInput`), bot kararı verir (`BotBrain`) ya da ağdan gelen tuşu döndürür (`NetInput`).
 
-Bombalar `CreatePattern()` / `CreateEffect()` kancalarını, düşmanlar `CreateStrategy()` kancasını ezer.
+**Kapsülleme.** `Player`'ın can, kalkan, menzil, hız, lanet ve yaşam bilgileri dışarıdan yazılamaz (`private set`). Değerler yalnızca kurallı metotlarla değişir: `TakeHit` kalkanı önce tüketir ve dokunulmazlık verir, `AddRange` en fazla 7'ye, `AddBomb` en fazla 6'ya çıkar.
 
-**Kapsülleme.**
-
-- `PlayerStats` setter'ları gizlidir; değerler yalnızca `AddRange`, `AddSpeed` gibi kurallı metotlarla değişir ve değişiklik olay yayınlar.
-- `GridModel` hücre içeriğini yalnızca kendi metotlarıyla değiştirir.
-- ScriptableObject veri sınıfları oyun sırasında salt okunurdur.
-
-### 3.3 SOLID
+### 3.4 SOLID
 
 | İlke | Projede |
 |---|---|
-| **S** — Tek sorumluluk | `LevelSession` bölüm kuralları, `LevelFeedback` ses ve efekt çevirisi, `AudioService` yalnızca çalma, `ScoreService` yalnızca skor. Yalın C# sınıflar (`GameStateMachine`, `LevelTimer`, `LifeCounter`, `GridModel`, `LevelLayout`, `Synth`) Unity'den bağımsız test edilir. |
-| **O** — Açık/kapalı | Yeni bomba, düşman ya da power-up eklemek için yeni bir sınıf veya ScriptableObject yazılır, mevcut kod değişmez. Örnek: `IceBomb` yalnızca `CreateEffect()`'i ezer. |
-| **L** — Liskov | Her `IExplosionPattern`, `IMovementStrategy` ve `PowerUpEffect` birbirinin yerine kullanılabilir. Testler aynı akışı farklı alt türlerle çalıştırır. |
-| **I** — Arayüz ayrımı | Küçük arayüzler: `IKickable`, `IStepTrigger`, `ICollectible`, `IFreezable`, `ITrackingStrategy`. Her sınıf yalnızca gerçekten yaptığını uygular; örneğin `Mine` tekmelenmez. |
-| **D** — Bağımlılığın ters çevrilmesi | Skor deposu `IHighScoreStore`'dur: oyunda PlayerPrefs, testte bellek kullanılır. Durum makinesi `IGameHost`'u, arayüz `IGameCommands`'ı tanır. Servisler `ServiceLocator` ile kaydolur ve testte değiştirilebilir. |
+| **S** — Tek sorumluluk | `Board` yalnızca ızgarayı, `ExplosionSystem` yalnızca patlamayı, `BotPathing` yalnızca yol ve tehlike hesabını, `BoardView` yalnızca çizimi, `NetHost` / `NetClient` yalnızca bağlantıyı yönetir. Büyük sınıflar `partial` ile konuya göre bölündü (`Match.Physics`, `NetSession.Guest`, `BoardView.Actors`). |
+| **O** — Açık/kapalı | Yeni bir güçlendirme için `PowerUp`'tan türeyen bir sınıf yazılır ve düşme tablosuna (`PowerUpDrops`) bir satır eklenir; patlama ve toplama kodu değişmez. Yeni bir kontrol türü (ör. gamepad) için `IInputSource`'u uygulayan bir sınıf yeter. |
+| **L** — Liskov | Her `IInputSource` birbirinin yerine geçer: LAN misafiri oyundan çıkınca koltuğundaki `NetInput` bir `BotBrain` ile değiştirilir ve maç hiçbir şey değişmeden sürer. |
+| **I** — Arayüz ayrımı | `IInputSource` tek metotludur (`Read`). Bot, klavye ve ağ girdisi yalnızca bunu uygular. |
+| **D** — Bağımlılığın ters çevrilmesi | `Match` ve `Player` somut girdi sınıflarına değil `IInputSource` soyutlamasına bağlıdır. Koltuğa hangi girdinin takılacağına `ArenaApp` ve `NetSession` karar verir. |
 
-### 3.4 Tasarım desenleri ve gerekçeleri
-
-Her desen bir mekanik ihtiyacından doğdu. İhtiyaç olmayan yere desen eklenmedi.
+### 3.5 Tasarım desenleri
 
 | Desen | Nerede | Hangi ihtiyaç |
 |---|---|---|
-| **Template Method** | `Bomb` (kur → say → patla → temizle), `UIScreen` (`OnInitialize` / `OnShown` / `OnTeardown`) | Dört bomba türünün ortak akışı tek yerde, yalnızca şekil ve etki değişiyor. |
-| **Strategy** | `IExplosionPattern` (Cross/Piercing), `ExplosionEffect` (Hasar/Dondurma), `IMovementStrategy` (Gez/Kovala/Bombala), `PowerUpEffect` | Davranış çalışma anında seçilir; yeni davranış yeni sınıf demektir. |
-| **State** | `GameStateMachine` (Boot, Menü, Oyun, Duraklat, Kazan, Kaybet), `EnemyBrain` (Devriye, Kovalama, Donmuş, Ölü) | Duraklatma, sonuç ekranı, donma gibi geçişlerin kurallı ve test edilebilir olması. |
-| **Factory** | `BombFactory`, `EnemyFactory`, `PowerUpFactory` (LootTable) | Oluşturma bilgisi (prefab, konum, havuz) tek noktada toplanır. Oyuncu ve rakip kedi aynı fabrikayı kullanır. |
-| **Object Pool** | Bombalar, alevler, power-up'lar | Sık oluşturulan nesnelerde çöp toplayıcı takılmalarını önler. |
-| **Observer** | C# olayları (`Enemy.AnyDied`, `BombFactory.BombSpawned`, `ExplosionService.Exploded`) ve ScriptableObject olay kanalları (`GameEvent<T>`) | Arayüz ve ses oyun sınıflarını hiç sorgulamaz, kanalları dinler. Kanal son değeri saklar, böylece geç açılan bir ekran da doğru değeri gösterir. |
-| **Builder** | `LevelBuilder`: metin harita → grid, duvarlar, kutular, kapılar, oyuncu, düşmanlar | Bölüm verisi (`LevelData`) ile kurulum adımları ayrı kalır; yeni bölüm yalnızca yeni veridir. |
-| **Kuyruk (Command benzeri)** | `ExplosionProcessor`: aynı karedeki zincir patlama istekleri kuyruğa alınır | Özyinelemeli zincirde yığın taşmasını ve aynı bombanın çift patlamasını önler. |
-| **Service Locator** (hafif) | `GridManager`, `ExplosionService`, `BombFactory`, `EnemyFactory` | Singleton yığınından kaçınılır; testte servis değiştirilebilir. Yalnızca bölüm ömürlü servisler kaydolur. |
+| **Strategy** | `IInputSource` (`KeyboardInput`, `BotBrain`, `NetInput`) | Aynı kedi klavyeyle, botla ya da ağdan yönetilebilsin; çalışma anında değiştirilebilsin. |
+| **Template Method** | `ArenaScreen.Create` iskeleti kurar, alt sınıf `Build()` ile içeriği ekler; `ResultScreen` ortak sonuç ekranını kurar, `RoundScreen` / `MatchScreen` yalnızca `Fill()` ve düğmeyi değiştirir. | 11 ekranın ortak görünümü tek yerde. |
+| **Factory** | `PowerUpDrops.Random` (ağırlıklı tablo ile güçlendirme üretir), `FloorSpecials.FromSymbol`, `Board.Generate`, `UIFactory` | Oluşturma bilgisi tek noktada; oda haritası metinden kurulur. |
+| **Observer** | `Match` olayları: `Sound`, `HudChanged`, `RoundOver` | Model ses ve arayüzü bilmez; `ArenaApp` dinler. LAN'da ev sahibi aynı ses olaylarını misafirlere iletir. |
+| **Flyweight** | `Wall.Instance`, `Crate.Instance`, `Water.Instance` | Durumsuz karolar tek örnekle paylaşılır. |
+| **Önbellek** | `CatArt`, `TileArt`, `IconArt`, `ActorArt` | Koddan çizilen sprite'lar bir kez üretilir, yok edilmişse yeniden üretilir. |
+| **Üretici-tüketici kuyruğu** | `NetHost` / `NetClient`: ağ okuma iş parçacığı satırları `ConcurrentQueue`'ya koyar, oyun döngüsü boşaltır | Unity nesnelerine yalnızca ana iş parçacığı dokunur. |
 
-Planda isteğe bağlı olarak yer alan **Command** deseni (girdi → `MoveCommand`) uygulanmadı. Girdi `PlayerInputHandler` olaylarıyla zaten oyuncudan ayrık. Rakip kedi doğrudan `BombFactory` kullandığı için komut nesnelerine bir ihtiyaç doğmadı.
+### 3.6 Bot yapay zekâsı
 
-### 3.5 Faz 6 eklemeleri
+`BotBrain` referans oyundaki bot mantığının birebir çevirisidir:
 
-- **Ses**
+1. **Tehlike haritası:** Sahnedeki her yumağın patlama zamanı ve alev alanı hesaplanır; zincirleme patlamalar da hesaba katılır. Sonuç, her hücrenin ne zaman alev alacağıdır.
+2. **Kaçış:** Bot tehlikedeyse, alev gelmeden ulaşabileceği güvenli bir hücreyi BFS ile arar.
+3. **Saldırı ve toplama:** Güvendeyse rakibe, kutuya ya da güçlendirmeye yönelir. Yumak bırakmadan önce, bıraktıktan sonra kaçabileceğini aynı haritayla sınar.
+4. **Seviye:** Kolay, Normal, Zor ve Usta yalnızca `Difficulty` verisinde ayrılır: düşünme aralığı, hata oranı, saldırganlık, yumak bırakma olasılığı.
 
-  `ProceduralAudioGenerator` 14 sesi koddan sentezler. Bunlar arasında miyav, patlama, buz, lazer, power-up, menü tıklaması ve iki chiptune müzik döngüsü vardır.
+### 3.7 LAN
 
-  Sentez katmanlı bir yapıdadır: `Tone` dalga, perde kayması, ADSR zarfı, vibrato ve alçak geçiren süzgeç taşır; `Sequencer` adım dizicidir. Sesler `WavWriter` ile 16-bit PCM WAV olarak kaydedilir.
+Ev sahibi yetkilidir; maçın tek doğru kopyası ondadır.
 
-  `AudioService` müzik, UI ve 8 sesli efekt havuzundan oluşur. Kaynaklar mikserin Music, UI ve SFX gruplarına bağlıdır.
-
-  Oyun sınıfları ses bilmez. `LevelFeedback` olayları `OnSound` kanalına çevirir.
-
-- **Efekt.** `CameraShake` ateş ve lazer patlamalarında kamerayı tam piksel adımlarla sarsar. Dokunulmazlıkta yanıp sönme `CharacterAnimator` tarafından yapılır.
-
-- **Bölümler.** Mutfak bölümünde köpekler ve koltuklar ağırlıktadır. Çatı Katı bölümünde rakip kediler, ek kitaplıklar ve iki kapı çifti vardır. Testler her bölümde bütün düşmanlara ve kapılara başlangıç noktasından ulaşılabildiğini doğrular.
-
-- **Sprite Atlas V2.** Üç atlas üretilir: Characters, Level ve UI. Her derlemeden önce yeniden kurulurlar (`IPreprocessBuildWithReport`). Piksel sanat ayarları: Point süzme, mipmap yok, döndürme yok, sıkıştırmasız, 2 px dolgu.
-
-- **Windows x64 derlemesi.** `WindowsBuild` betiği ile yapılır.
+- Bağlantı TCP 7777 üzerinden, satır başına bir JSON mesajıyla yapılır.
+- Ev sahibi UDP 7778'e saniyede bir oda duyurusu yapar; misafirler "Aynı ağ" listesinde odayı görür ya da ev sahibinin adresini yazar.
+- Misafir yalnızca tuş bilgisini (`in`) gönderir. Ev sahibi oyun durumunu (`s`) saniyede 20 kez yollar; misafir kedilerin yerini yumuşak geçişle (enterpolasyon) günceller.
+- Misafir koparsa koltuğuna Normal bot oturur.
 
 ---
 
@@ -182,17 +166,27 @@ Planda isteğe bağlı olarak yer alan **Command** deseni (girdi → `MoveComman
 
 | Paket | Sayı | Kapsam |
 |---|---|---|
-| EditMode | 128 | grid modeli, harita ayrıştırma, patlama yayılımı, AI stratejileri, havuz, envanter, durum makinesi, skor, süre, can, olay kanalları, ses sentezi ve WAV, ses kütüphanesi, mikser bağlantıları, sprite atlas ayarları, bölüm erişilebilirliği |
-| PlayMode | 38 | hareket, dört bomba türü, zincir patlama, tekme, buz, düşman davranışları, harita nesneleri, kapılar, power-up toplama; tam oyun döngüsü (menü → oyun → duraklat → ölüm ve yeniden doğma → kaybet/kazan → sonraki bölüm → menü); ses ve kamera sarsıntısı geri bildirimi |
+| EditMode | 4 | `ServiceLocator`: kayıt ve çözme, kayıtsız servis hatası, çift kayıt hatası, kayıt silme |
+| PlayMode | 1 | Boot sahnesi → Arena sahnesi açılır, menü gösterilir, kamera pixel-perfect ayarlıdır |
 
-Unity Test Runner'dan (`Window > General > Test Runner`) ya da komut satırından çalıştırılır.
+Unity Test Runner'dan (`Window > General > Test Runner`) çalıştırılır.
 
-**Derlenmiş oyunda elle doğrulanan akış:** menü → oyna → hareket ve bomba → duraklat → ana menü → çıkış. Oyuncu günlüğünde (Player.log) hata yoktur.
+**Derlenmiş oyunda elle doğrulananlar:**
+
+- menü → oda / kedi / kural seçimi → maç → tur sonu → sonraki tur → maç sonu tablosu → rövanş / menü
+- 2 kişi aynı klavyede (WASD + Boşluk, yön tuşları + Enter), 4 bot seviyesi
+- 5 odanın mekanikleri (su, tünel, karanlık, yürüyen bant)
+- duraklatma, ses aç/kapa
+- LAN: aynı bilgisayarda iki kopya ile oda kurma, "Aynı ağ" listesinden katılma, maçta eşzamanlama, misafir çıkınca botun devralması
+- kurulum dosyası: kurulum, kısayoldan açılış, kaldırma
 
 ---
 
 ## 5. Bilinen sınırlamalar
 
-- Düşmanın (rakip kedinin) bombasıyla kırılan kutular da oyuncuya puan yazar.
-- Ses ve müzik testlerle doğrulandı: her kimliğin klibi var, doğru grup kullanılıyor, çalma doğru olaylarla tetikleniyor. Ses düzeyi ve tını dengesi ise kulakla ayarlanmaya açıktır. Düzeyler `Assets/_Project/Audio/SoundLibrary.asset` ve `GameMixer` grupları üzerinden değiştirilebilir.
-- Kayıt ve ayarlar menüsü (ses düzeyi kaydırıcıları) yoktur. Yalnızca en yüksek skor kalıcıdır.
+- **Testler az.** Eski sürümün testleri o sürümle birlikte kaldırıldı. Pati Arena'nın oyun kuralları (patlama, güçlendirme, bot kararları) şu an otomatik testle değil, elle oynanarak doğrulandı.
+- **LAN yalnızca aynı ağda çalışır.** İnternet üzerinden oynama yoktur. LAN iki ayrı bilgisayarda henüz denenmedi; aynı bilgisayarda iki kopya ile doğrulandı.
+- **`ServiceLocator` şu an kullanılmıyor.** Önceki sürümden kaldı; `GameBootstrap` yalnızca açılışta sıfırlar. Pati Arena servislerini `ArenaApp` üzerinden birbirine bağlar.
+- **Kısayollar oyunu Gezgin üzerinden açar.** Unity 6000.6.11f1 oynatıcısı Windows kısayolundan (.lnk) doğrudan açıldığında başlangıçta gizli pencerede takılıyor. Kurulumun kısayolları bu yüzden oyunu `explorer.exe` ile açar; bu exe'ye çift tıklamakla aynıdır.
+- **Gamepad desteği yoktur.** Oyun klavye ve fare ile oynanır.
+- Kurulum dosyası imzasızdır; Windows ilk açılışta uyarı gösterebilir.

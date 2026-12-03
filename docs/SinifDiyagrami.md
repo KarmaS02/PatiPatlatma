@@ -1,456 +1,428 @@
-# Pati Patlatma — Sınıf Diyagramları
+# Pati Arena — Sınıf Diyagramları
 
 Diyagramlar Mermaid ile yazıldı (GitHub, VS Code ve çoğu Markdown görüntüleyici doğrudan çizer).
 Okunabilirlik için sistem dört parçaya ayrıldı. Her diyagramda yalnızca mimariyi anlatan üyeler gösterilir.
 
 Gösterim: `<|--` kalıtım, `<|..` arayüz uygulama, `*--` bileşim (composition), `o--` birleştirme (aggregation), `-->` ilişki / kullanım, `..>` bağımlılık (olay ya da oluşturma).
 
+Kodun tamamı `Assets/_Project/Scripts/Arena/` altındadır ve `PatiPatlatma.Arena` ad alanındadır.
+
 ---
 
-## 1. Varlık hiyerarşisi ve arayüzler
+## 1. Oyun modeli (Model)
 
-Grid üzerindeki her nesne `GridEntity`'den türer. Patlama sistemi hücredeki nesnelerin türünü bilmez, yalnızca `IExplodable` / `IDamageable` / `IFreezable` arayüzlerini çağırır (polimorfizm).
+Oyun kuralları Unity bileşeni olmayan yalın C# sınıflarındadır (`MonoBehaviour` yok). Ekrana çizim ayrı sınıfların işidir (bkz. 3. diyagram).
+
+Karolar (`Tile`), zemin özellikleri (`FloorSpecial`) ve güçlendirmeler (`PowerUp`) soyut sınıflardan türer. Patlama ve hareket kodu somut türü sormaz; `StopsFlame`, `AllowsBomb`, `Apply()` gibi üyeleri çağırır (çok biçimlilik).
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Match {
+        +List~Player~ Players
+        +List~Bomb~ Bombs
+        +List~Flame~ Flames
+        +List~PowerUp~ PowerUps
+        +MatchRules Rules
+        +Board Board
+        +MatchState State
+        +Player Winner
+        +Player Champion
+        +event Sound
+        +event HudChanged
+        +event RoundOver
+        +NewRound()
+        +Restart()
+        +Update(dt)
+        +DropBomb(Player)
+        +Move(Player, dx, dy, dist)
+    }
+    class MatchRules {
+        +int Wins
+        +int Hp
+        +int Time
+        +float Drops
+        +bool Curse
+        +Clone() MatchRules
+    }
+    class ArenaDef {
+        +string Id
+        +string Name
+        +string Mech
+        +string[] Layout
+        +bool IsDark
+    }
+    class Board {
+        +ArenaDef Def
+        +TileAt(c, r) Tile
+        +Special(c, r) FloorSpecial
+        +BreakCrate(c, r)
+        +TryTunnel(c, r, out exit) bool
+        +TryConveyor(c, r, out dir) bool
+        +Generate(ArenaDef)$ Board
+    }
+    class ExplosionSystem {
+        +Blast(Board, c, r, range)$ List
+        +Explode(Bomb)
+    }
+
+    class Tile {
+        <<abstract>>
+        +int Code*
+        +bool StopsFlame
+    }
+    class Wall {
+        +Instance$
+    }
+    class Crate {
+        +Instance$
+    }
+    Tile <|-- Wall
+    Tile <|-- Crate
+
+    class FloorSpecial {
+        <<abstract>>
+        +char Symbol*
+        +bool AllowsBomb
+    }
+    class Water
+    class Tunnel
+    class Conveyor {
+        +Vector2Int Dir
+    }
+    FloorSpecial <|-- Water
+    FloorSpecial <|-- Tunnel
+    FloorSpecial <|-- Conveyor
+
+    class PowerUp {
+        <<abstract>>
+        +int C
+        +int R
+        +string Icon*
+        +bool Bad
+        +Apply(Player, MatchRules)*
+    }
+    class BombUp
+    class RangeUp
+    class SpeedUp
+    class Heal
+    class Shield
+    class Kick
+    class Curse
+    class RemotePowerUp
+    PowerUp <|-- BombUp
+    PowerUp <|-- RangeUp
+    PowerUp <|-- SpeedUp
+    PowerUp <|-- Heal
+    PowerUp <|-- Shield
+    PowerUp <|-- Kick
+    PowerUp <|-- Curse
+    PowerUp <|-- RemotePowerUp
+    class PowerUpDrops {
+        <<static>>
+        +Random(c, r, MatchRules)$ PowerUp
+    }
+
+    class Player {
+        +string Name
+        +IInputSource Input
+        +float X
+        +float Y
+        +int Hp «private set»
+        +int MaxBombs «private set»
+        +int Range «private set»
+        +bool Shield «private set»
+        +CurseType? Curse «private set»
+        +bool Alive «private set»
+        +TakeHit(by) bool
+        +Heal(maxHp)
+        +AddBomb()
+        +AddRange()
+        +AddSpeed()
+        +ApplyCurse(type)
+    }
+    class Bomb {
+        +int C
+        +int R
+        +Player Owner
+        +int Range
+        +float T
+    }
+    class Flame {
+        +int C
+        +int R
+        +char Kind
+    }
+
+    Match *-- MatchRules
+    Match *-- Board
+    Match *-- ExplosionSystem
+    Match *-- "2..4" Player
+    Match *-- Bomb
+    Match *-- Flame
+    Match *-- PowerUp
+    Board --> ArenaDef
+    Board o-- Tile
+    Board o-- FloorSpecial
+    Bomb --> Player : Owner
+    ExplosionSystem ..> PowerUpDrops : kutu kırılınca
+    PowerUpDrops ..> PowerUp : oluşturur
+    PowerUp ..> Player : Apply
+```
+
+Notlar:
+
+- `Wall`, `Crate` ve `Water` durumsuz olduğu için her biri tek örnekle (`Instance`) paylaşılır. 195 hücrede aynı nesne kullanılır.
+- `Player` can, kalkan, menzil gibi değerleri dışarıdan yazılamaz tutar. Değerler yalnızca `TakeHit`, `Heal`, `AddRange` gibi kurallı metotlarla ve üst sınırlarla değişir.
+- `RemotePowerUp`, LAN misafirinin ekranında yalnızca görünen güçlendirmedir. Etkisi ev sahibinde uygulanır, bu yüzden `Apply()` boştur.
+
+---
+
+## 2. Kediyi kim yönetiyor? (`IInputSource`)
+
+Model, bir kediyi klavyenin mi, botun mu, ağdaki bir oyuncunun mu yönettiğini bilmez. Her kare `Player.Input.Read(...)` çağrılır ve bir `InputFrame` (yön + yumak bırak) döner. Yeni bir kontrol türü eklemek için yalnızca yeni bir sınıf yazılır.
+
+```mermaid
+classDiagram
+    direction LR
+    class IInputSource {
+        <<interface>>
+        +Read(Player self, Match match, float dt) InputFrame
+    }
+    class InputFrame {
+        <<struct>>
+        +int Dx
+        +int Dy
+        +bool Bomb
+    }
+    class KeyboardInput {
+        -int scheme
+        +Read(...) InputFrame
+        +ReadDir(scheme, order)$
+    }
+    class BotBrain {
+        +Read(...) InputFrame
+        -TryBomb(...)$
+    }
+    class NetInput {
+        +int Dx
+        +int Dy
+        +int Bc
+        +Read(...) InputFrame
+    }
+    class Difficulty {
+        +string Name
+        +float ThinkMin
+        +float ThinkMax
+        +float Mistake
+        +float Aggr
+        +float BombP
+        +Get(i)$ Difficulty
+    }
+    class BotPathing {
+        <<static>>
+        +DangerMap(Match, extraCell, extraRange)$
+        +Bfs(Match, start, goal)$
+        +Escape(Match, start, map, spd)$
+    }
+    class Player
+
+    IInputSource <|.. KeyboardInput
+    IInputSource <|.. BotBrain
+    IInputSource <|.. NetInput
+    IInputSource ..> InputFrame
+    Player o-- IInputSource : Input
+    BotBrain ..> Difficulty : Get(player.Diff)
+    BotBrain ..> BotPathing
+```
+
+- `KeyboardInput`: 1. oyuncu WASD + Boşluk, 2. oyuncu yön tuşları + Enter.
+- `BotBrain`: tehlike haritası (`DangerMap`) ile hangi hücrenin ne zaman alev alacağını hesaplar, kaçış yolu (`Escape`) arar, hedefe BFS ile gider. Dört seviye (Kolay, Normal, Zor, Usta) yalnızca `Difficulty` verisiyle ayrılır: düşünme süresi, hata oranı, saldırganlık, yumak bırakma olasılığı.
+- `NetInput`: LAN misafirinden gelen son yön ve yumak sayacını tutar. Ev sahibi misafirin kedisini bununla yürütür.
+
+---
+
+## 3. Uygulama, arayüz ve çizim
+
+`ArenaApp` sahnedeki tek giriş bileşenidir: maçı kurar, ekranları açar, her karede modeli ilerletir. Ekranlar ortak bir soyut sınıftan türer. `ArenaScreen.Create` iskeleti (karartma, tabela, içerik sütunu) kurar ve alt sınıfın `Build()` metodunu çağırır.
 
 ```mermaid
 classDiagram
     direction TB
     class MonoBehaviour
-    class IGridOccupant {
-        <<interface>>
-        +GridPosition Position
-    }
-    class IDamageable {
-        <<interface>>
-        +TakeDamage(DamageInfo)
-    }
-    class IFreezable {
-        <<interface>>
-        +Freeze(float)
-    }
-    class IExplodable {
-        <<interface>>
-        +OnExplosionHit(ExplosionContext)
-    }
-    class IKickable {
-        <<interface>>
-        +Kick(Direction)
-    }
-    class IStepTrigger {
-        <<interface>>
-        +OnEntered(IGridOccupant)
-    }
-    class ICollectible {
-        <<interface>>
-        +Collect(Player)
-    }
-    class IAIAgent {
-        <<interface>>
-    }
-
-    class GridEntity {
-        <<abstract>>
-        +GridPosition Position
-        #GridManager Grid
-        +Teleport(GridPosition)
-    }
-    class Character {
-        <<abstract>>
-        +bool IsAlive
-        +bool IsInvulnerable
-        +event Damaged
-        +event Died
-        +Kill()
-        #OnDeath()*
-    }
-    class Player {
-        +PlayerStats Stats
-        +BombInventory Bombs
-        +bool InputLocked
-        +Respawn(GridPosition)
-    }
-    class Enemy {
-        <<abstract>>
-        +EnemyData Data
-        +static event AnyDied
-        #CreateStrategy()* IMovementStrategy
-    }
-    class WandererEnemy
-    class ChaserEnemy
-    class BomberEnemy
-    class MapObject {
-        <<abstract>>
-    }
-    class IndestructibleWall
-    class DestructibleBlock {
-        +static event AnyBroken
-    }
-    class ExplosiveBarrel
-    class PortalTile
-    class PowerUp {
-        +static event AnyCollected
-    }
-
-    MonoBehaviour <|-- GridEntity
-    IGridOccupant <|.. GridEntity
-    GridEntity <|-- Character
-    GridEntity <|-- MapObject
-    GridEntity <|-- PowerUp
-    GridEntity <|-- Bomb
-    IDamageable <|.. Character
-    IFreezable <|.. Character
-    Character <|-- Player
-    Character <|-- Enemy
-    IAIAgent <|.. Enemy
-    IGridOccupant <|-- IAIAgent
-    Enemy <|-- WandererEnemy
-    Enemy <|-- ChaserEnemy
-    Enemy <|-- BomberEnemy
-    IExplodable <|.. MapObject
-    MapObject <|-- IndestructibleWall
-    MapObject <|-- DestructibleBlock
-    MapObject <|-- ExplosiveBarrel
-    MapObject <|-- PortalTile
-    IStepTrigger <|.. PortalTile
-    ICollectible <|.. PowerUp
-    IStepTrigger <|.. PowerUp
-    IExplodable <|.. PowerUp
-
-    class Bomb {
-        <<abstract>>
-    }
-    IExplodable <|.. Bomb
-
-    Character *-- GridMover : bileşim
-    Player *-- PlayerStats
-    Player *-- BombInventory
-    Player --> PlayerInputHandler
-    Enemy *-- EnemyBrain
-```
-
----
-
-## 2. Bombalar, patlama, fabrikalar ve havuz
-
-**Template Method:** `Bomb` patlama akışını (kur → say → patla → temizle) tek yerde tutar. Alt sınıflar yalnızca `CreatePattern()` (şekil) ve `CreateEffect()` (etki) kancalarını değiştirir.
-
-**Strategy:** Patlama şekli `IExplosionPattern`, etkisi `ExplosionEffect` sınıflarıdır.
-
-**Factory + Object Pool:** Bomba, düşman ve power-up yaratma bilgisi fabrikalarda toplanır. `ExplosionService` aynı karede gelen zincir istekleri **kuyrukta** işler.
-
-```mermaid
-classDiagram
-    direction LR
-    class Bomb {
-        <<abstract>>
-        +BombData Data
-        +Character Owner
-        +event Finished
-        +Arm(BombData, Character, int)
-        +Detonate()
-        #CreatePattern() IExplosionPattern
-        #CreateEffect() ExplosionEffect
-    }
-    class FusedBomb {
-        <<abstract>>
-        +Kick(Direction)
-    }
-    class StandardBomb
-    class IceBomb
-    class PiercingBomb
-    class Mine
-    Bomb <|-- FusedBomb
-    FusedBomb <|-- StandardBomb
-    FusedBomb <|-- IceBomb
-    FusedBomb <|-- PiercingBomb
-    Bomb <|-- Mine
-    IKickable <|.. FusedBomb
-    IStepTrigger <|.. Mine
-
-    class IExplosionPattern {
-        <<interface>>
-        +GetCells(grid, origin, range)
-    }
-    class CrossPattern
-    class PiercingPattern
-    IExplosionPattern <|.. CrossPattern
-    CrossPattern <|-- PiercingPattern
-
-    class ExplosionEffect {
-        <<abstract>>
-        +ExplosionVisual Visual
-        +ApplyTo(target, origin, source)*
-    }
-    class DamageEffect
-    class FreezeEffect
-    ExplosionEffect <|-- DamageEffect
-    ExplosionEffect <|-- FreezeEffect
-
-    class ExplosionRequest {
-        +GridPosition Origin
-        +int Range
-        +IExplosionPattern Pattern
-        +ExplosionEffect Effect
-        +object Source
-    }
-    class ExplosionService {
-        +event Exploded
-        +RequestExplosion(ExplosionRequest)
-    }
-    class ExplosionProcessor {
-        -Queue~ExplosionRequest~ pending
-    }
-    ExplosionRequest o-- IExplosionPattern
-    ExplosionRequest o-- ExplosionEffect
-    ExplosionService *-- ExplosionProcessor
-    ExplosionProcessor ..> IExplodable : OnExplosionHit
-    Bomb ..> ExplosionService : istek
-
-    class BombData {
-        <<ScriptableObject>>
-        +Bomb Prefab
-        +float FuseTime
-        +ExplosionVisual Visual
-    }
-    class BombFactory {
-        +event BombSpawned
-        +TrySpawn(BombData, cell, owner, range, out Bomb) bool
-    }
-    class ObjectPool~T~ {
-        +Get() T
-        +Release(T)
-    }
-    class EnemyFactory {
-        +event EnemyDied
-        +event AllEnemiesDefeated
-    }
-    class PowerUpFactory
-    BombFactory *-- ObjectPool~T~
-    BombFactory ..> Bomb : oluşturur
-    BombFactory --> BombData
-    PowerUpFactory --> LootTable
-    EnemyFactory ..> Enemy : oluşturur
-
-    class BombInventory {
-        +BombData Current
-        +Cycle()
-    }
-    BombInventory --> BombFactory
-
-    class PowerUpEffect {
-        <<abstract ScriptableObject>>
-        +Apply(PlayerStats)*
-    }
-    PowerUpEffect <|-- SpeedEffect
-    PowerUpEffect <|-- RangeEffect
-    PowerUpEffect <|-- BombCountEffect
-    PowerUpEffect <|-- ShieldEffect
-    PowerUpEffect <|-- KickEffect
-```
-
----
-
-## 3. Düşman yapay zekâsı (State + Strategy)
-
-`EnemyBrain` bir durum makinesidir (Patrol / Chase / Frozen / Dead). Hareket kararını durum değil, bir **strateji** verir. Bu sayede yeni bir düşman türü yalnızca yeni bir strateji sınıfıdır.
-
-```mermaid
-classDiagram
-    direction LR
-    class EnemyBrain {
-        +IEnemyState Current
-        +event StateChanged
-        +Update(float)
-    }
-    class IEnemyState {
-        <<interface>>
-        +Enter(Enemy)
-        +Tick(Enemy, float)
-        +Exit(Enemy)
-    }
-    EnemyBrain o-- IEnemyState
-    IEnemyState <|.. PatrolState
-    IEnemyState <|.. ChaseState
-    IEnemyState <|.. FrozenState
-    IEnemyState <|.. DeadState
-
-    class IMovementStrategy {
-        <<interface>>
-        +NextMove(IAIAgent, AIContext) Direction
-    }
-    class ITrackingStrategy {
-        <<interface>>
-        +IsTracking(IAIAgent, AIContext) bool
-    }
-    IMovementStrategy <|.. RandomWanderStrategy
-    IMovementStrategy <|.. ChaseStrategy
-    ITrackingStrategy <|.. ChaseStrategy
-    IMovementStrategy <|.. BomberStrategy
-    ITrackingStrategy <|.. BomberStrategy
-
-    class AIContext {
-        +GridModel Grid
-        +DangerMap Danger
-    }
-    class AIService
-    class Pathfinding {
-        <<static>>
-        +FindNearest(...)
-    }
-    AIContext *-- DangerMap
-    ChaseStrategy ..> Pathfinding
-    BomberStrategy ..> Pathfinding
-    BomberStrategy ..> BombFactory
-    AIService ..> AIContext
-    Enemy *-- EnemyBrain
-    Enemy --> IMovementStrategy
-```
-
----
-
-## 4. Oyun akışı, olay kanalları, arayüz ve ses (State + Observer)
-
-`GameManager` kalıcıdır ve `GameStateMachine`'i barındırır. Bölüm kurallarını sahneyle birlikte yaşayan `LevelSession` uygular.
-
-UI ve ses **hiçbir oyun sınıfını sorgulamaz**: yalnızca ScriptableObject olay kanallarını (`GameEvent<T>`) dinler ve komutları `IGameCommands` üzerinden verir.
-
-`LevelFeedback` oyun olaylarını "ses çal" ve "kamera sars" kanal olaylarına çevirir.
-
-```mermaid
-classDiagram
-    direction TB
-    class IGameHost {
-        <<interface>>
-    }
-    class IGameCommands {
-        <<interface>>
-        +StartNewGame()
+    class ArenaApp {
+        +Seat[] Seats
+        +MatchRules Rules
+        +Match Match
+        +BoardView Board
+        +ArenaUI UI
+        +ArenaAudio Sfx
+        +NetSession Net
+        +QuickMatch(humans)
+        +StartMatch()
+        +NextRound()
+        +Rematch()
+        +BackToMenu()
         +TogglePause()
-        +RestartLevel()
-        +NextLevel()
-        +QuitToMenu()
-        +QuitApplication()
     }
-    class GameManager {
-        +GameStateMachine States
-        +ScoreService Score
-        +LifeCounter Lives
-        +LevelSession Session
-        +OnLevelLoaded(LevelLoader)
-        +CompleteLevel(float)
-        +FailLevel()
+    class BoardView {
+        +Show(Match, isLocal)
+        +ShowIdle()
     }
-    IGameHost <|.. GameManager
-    IGameCommands <|.. GameManager
-    GameManager *-- GameStateMachine
-    GameManager *-- ScoreService
-    GameManager *-- LifeCounter
-    GameManager --> LevelCatalog
+    class DarknessOverlay
+    class ArenaAudio {
+        +bool Muted
+        +Play(id)
+    }
+    class ArenaUI {
+        +ScreenId Current
+        +Show(ScreenId)
+        +RefreshHud()
+    }
+    class UIFactory {
+        +Button(...)
+        +Text(...)
+        +Box(...)
+        +Chip(...)
+    }
+    class HudPanel
+    class BoardOverlay
 
-    class GameStateMachine {
-        +IGameState Current
-        +TryTransition(GameStateId) bool
-    }
-    class IGameState {
-        <<interface>>
-    }
-    class GameState {
+    class ArenaScreen {
         <<abstract>>
+        #ArenaApp App
+        #UIFactory F
+        #Vector2 SignSize*
+        +Create(app, f, canvas)
+        #Build()*
+        +Refresh()
+        +Tick(now)
     }
-    class ResultState {
+    class ResultScreen {
         <<abstract>>
+        #string PrimaryLabel*
+        #Primary()*
+        #Fill(OverInfo)*
     }
-    GameStateMachine o-- IGameState
-    IGameState <|.. GameState
-    GameState <|-- BootState
-    GameState <|-- MainMenuState
-    GameState <|-- PlayingState
-    GameState <|-- PausedState
-    GameState <|-- ResultState
-    ResultState <|-- WinState
-    ResultState <|-- LoseState
+    class MenuScreen
+    class HelpScreen
+    class ArenaSelectScreen
+    class CatsScreen
+    class RulesScreen
+    class PauseScreen
+    class LanScreen
+    class LobbyScreen
+    class WaitScreen
+    class RoundScreen
+    class MatchScreen
 
-    class LevelSession {
-        +LevelTimer Timer
-        +Begin(GameManager, LevelBuilder, LevelData)
-    }
-    class LevelFeedback {
-        +Begin(GameEventChannels, Player)
-    }
-    class LevelLoader
-    class LevelBuilder
-    LevelLoader *-- LevelBuilder
-    LevelLoader ..> GameManager : OnLevelLoaded
-    GameManager ..> LevelSession : ekler
-    GameManager ..> LevelFeedback : ekler
-    LevelSession *-- LevelTimer
-    LevelBuilder --> LevelData
-    LevelBuilder --> LevelLayout
+    MonoBehaviour <|-- ArenaApp
+    MonoBehaviour <|-- BoardView
+    MonoBehaviour <|-- DarknessOverlay
+    MonoBehaviour <|-- ArenaAudio
+    MonoBehaviour <|-- ArenaUI
 
-    class GameEvent~T~ {
-        <<abstract ScriptableObject>>
-        +T LastValue
-        +Raise(T)
-        +Subscribe(listener, replay)
-        +Unsubscribe(listener)
-    }
-    class GameEventChannels {
-        <<ScriptableObject>>
-        +OnStateChanged
-        +OnScoreChanged
-        +OnHealthChanged
-        +OnTimerTick
-        +OnSound
-        +OnCameraShake
-    }
-    GameEventChannels o-- GameEvent~T~
-    GameManager ..> GameEventChannels : yayınlar
-    LevelSession ..> GameEventChannels : yayınlar
-    LevelFeedback ..> GameEventChannels : yayınlar
+    ArenaScreen <|-- MenuScreen
+    ArenaScreen <|-- HelpScreen
+    ArenaScreen <|-- ArenaSelectScreen
+    ArenaScreen <|-- CatsScreen
+    ArenaScreen <|-- RulesScreen
+    ArenaScreen <|-- PauseScreen
+    ArenaScreen <|-- LanScreen
+    ArenaScreen <|-- LobbyScreen
+    ArenaScreen <|-- WaitScreen
+    ArenaScreen <|-- ResultScreen
+    ResultScreen <|-- RoundScreen
+    ResultScreen <|-- MatchScreen
 
-    class UIScreen {
-        <<abstract>>
-        #GameEventChannels Channels
-        #IGameCommands Commands
-        +Initialize(channels, commands)
-        +SetVisible(bool)
-        #OnInitialize()
-        #Bind(Button, Action)
-    }
-    UIScreen <|-- MainMenuScreen
-    UIScreen <|-- HudScreen
-    UIScreen <|-- PauseScreen
-    UIScreen <|-- ResultScreen
-    ScreenRouter o-- UIScreen
-    ScreenRouter ..> GameEventChannels : dinler
-    UIScreen ..> GameEventChannels : dinler
-    UIScreen --> IGameCommands
-
-    class AudioService {
-        +SoundId CurrentMusic
-        +Play(SoundId)
-        +PlayMusic(SoundId)
-    }
-    class SoundLibrary {
-        <<ScriptableObject>>
-        +TryGet(SoundId, out Entry) bool
-    }
-    class CameraShake {
-        +Shake(float)
-    }
-    AudioService --> SoundLibrary
-    AudioService ..> GameEventChannels : dinler
-    CameraShake ..> GameEventChannels : dinler
-
-    class ServiceLocator {
-        <<static>>
-        +Register(T)
-        +Get() T
-        +TryGet(out T) bool
-    }
-    class IHighScoreStore {
-        <<interface>>
-    }
-    ScoreService --> IHighScoreStore
-    IHighScoreStore <|.. PlayerPrefsHighScoreStore
-    IHighScoreStore <|.. MemoryHighScoreStore
+    ArenaApp *-- ArenaUI
+    ArenaApp *-- BoardView
+    ArenaApp *-- ArenaAudio
+    ArenaApp *-- NetSession
+    ArenaApp --> Match
+    ArenaUI *-- ArenaScreen
+    ArenaUI *-- HudPanel
+    ArenaUI *-- BoardOverlay
+    ArenaUI --> UIFactory
+    ArenaScreen --> UIFactory
+    BoardView *-- DarknessOverlay
+    BoardView ..> Match : okur
+    Match ..> ArenaApp : Sound, HudChanged, RoundOver olayları
 ```
+
+- **Model ile görünüm ayrı.** `Match` hiçbir görsel nesne bilmez. `BoardView` her karede modeli okuyup karoları, kedileri, yumakları ve alevleri yerleştirir. Model değişikliklerini olaylarla duyurur (`Sound`, `HudChanged`, `RoundOver`); `ArenaApp` bunlara abone olup ses çalar, künyeleri yeniler, sonuç ekranını açar.
+- **Bütün çizimler koddan üretilir.** `CatArt` (12 kedi, 6 süs, 4 yön, 4 kare), `TileArt` (5 odanın zemini ve duvarları), `IconArt`, `ActorArt`. Ortak araç `PixelGrid` piksel ızgarasını sprite'a çevirir; üretilen sprite'lar önbelleğe alınır.
+- **Arayüz koddan kurulur.** `UIFactory` düğme, yazı, kutu ve etiketleri aynı görünümle üretir. Sahnede hazır arayüz nesnesi yoktur.
+
+---
+
+## 4. LAN (yerel ağ) oyunu
+
+Ev sahibi yetkilidir: maçın tek doğru kopyası ev sahibindedir. Misafirler yalnızca tuş bilgisini gönderir, ekranlarını ev sahibinden gelen durumla çizer.
+
+```mermaid
+classDiagram
+    direction LR
+    class NetSession {
+        <<partial>>
+        +NetRole Role
+        +NetDiscovery Discovery
+        +Host()
+        +Join(ip)
+        +HostTick()
+        +GuestFrame(dt)
+        +Poll()
+        +Close()
+        +InputFor(Player) IInputSource
+    }
+    class NetHost {
+        +int Port = 7777
+        +Dictionary Clients
+        +Start(out error) bool
+        +Send(id, line)
+        +SendAll(line)
+        +Stop()
+    }
+    class NetClient {
+        +int State
+        +Connect(host, port)
+        +Send(line)
+        +Close()
+    }
+    class LineConn {
+        +int Id
+        +Send(line)
+        +Close()
+    }
+    class NetDiscovery {
+        +StartListening()
+        +Beacon(name, port)
+        +Rooms() List~RoomInfo~
+    }
+    class RoomInfo {
+        +string Name
+        +string Ip
+        +int Port
+    }
+    class NetMessages {
+        <<JSON DTO>>
+        HelloMsg, JoinMsg, LobbyMsg
+        RoundMsg, StateMsg, OverMsg
+    }
+    class NetInput
+
+    NetSession *-- NetDiscovery
+    NetSession o-- NetHost : ev sahibiyse
+    NetSession o-- NetClient : misafirse
+    NetHost *-- LineConn
+    NetClient *-- LineConn
+    NetDiscovery ..> RoomInfo
+    NetSession ..> NetMessages : JsonUtility
+    NetSession ..> NetInput : misafir kedileri
+```
+
+- **Bağlantı:** TCP 7777. Her mesaj tek satırlık JSON'dur. Okuma ayrı bir iş parçacığında yapılır ve gelen satırlar kuyruğa (`ConcurrentQueue`) atılır. Oyun döngüsü kuyruğu ana iş parçacığında boşaltır, böylece Unity nesnelerine yalnızca ana iş parçacığı dokunur.
+- **"Aynı ağ" listesi:** Ev sahibi UDP 7778'e saniyede bir `PATI_ARENA|oda adı|port` duyurusu yapar. Misafirler bu duyuruları dinleyip odaları listeler.
+- **Mesaj türleri:** `hello`, `hosted`, `join`, `in`, `leave`, `joined`, `full`, `busy`, `lobby`, `r` (tur başlangıcı), `s` (durum, saniyede 20 kez), `over`, `end`.
+- **Kopma:** Misafir oyundan çıkarsa koltuğuna Normal seviye bot oturur ve maç sürer.
