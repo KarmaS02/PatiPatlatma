@@ -35,7 +35,7 @@ namespace PatiPatlatma.Arena.Art
         /// <summary>İkon sprite'ı (kare tuval; sol üst pivot).</summary>
         public static Sprite Get(string k)
         {
-            if (!Cache.TryGetValue(k, out var s)) Cache[k] = s = Grid(k).ToSprite();
+            if (!Cache.TryGetValue(k, out var s) || s == null) Cache[k] = s = Grid(k).ToSprite();
             return s;
         }
     }

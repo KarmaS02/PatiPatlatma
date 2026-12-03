@@ -18,7 +18,7 @@ namespace PatiPatlatma.Arena.Art
 
         private static Sprite Cached(string key, System.Func<PixelGrid> make)
         {
-            if (!Cache.TryGetValue(key, out var s)) Cache[key] = s = make().ToSprite();
+            if (!Cache.TryGetValue(key, out var s) || s == null) Cache[key] = s = make().ToSprite(); // sahne boşaltımında yok edildiyse yeniden üret
             return s;
         }
 

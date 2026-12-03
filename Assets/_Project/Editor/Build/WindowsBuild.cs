@@ -43,7 +43,9 @@ namespace PatiPatlatma.Editor.Build
             PlayerSettings.defaultScreenWidth = 1440;
             PlayerSettings.defaultScreenHeight = 810;
             PlayerSettings.resizableWindow = true;
-            PlayerSettings.runInBackground = false;
+            PlayerSettings.runInBackground = true; // LAN: ev sahibi penceresi arkada kalsa da oyun sürer
+            PlayerSettings.productName = "Pati Arena";
+            GameIcon.Apply();
 
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

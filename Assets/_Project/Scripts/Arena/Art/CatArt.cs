@@ -43,7 +43,7 @@ namespace PatiPatlatma.Arena.Art
         public static Sprite[][] Frames(int cat, Color32 band, int acc)
         {
             string key = $"{cat}_{band.r}_{band.g}_{band.b}_{acc}";
-            if (Cache.TryGetValue(key, out var r)) return r;
+            if (Cache.TryGetValue(key, out var r) && r[0][0] != null) return r; // yok edilmişse yeniden çiz
             var c = Cats[Mathf.Clamp(cat, 0, Cats.Length - 1)];
             string a = AccId(Mathf.Clamp(acc, 0, AccCount - 1));
             r = new Sprite[4][];
