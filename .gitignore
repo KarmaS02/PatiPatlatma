@@ -26,3 +26,7 @@ sysinfo.txt
 *.apk
 *.unitypackage
 /TestResults*.xml
+
+# Unity çökme kurtarma sahneleri
+/Assets/_Recovery/
+/Assets/_Recovery.meta
