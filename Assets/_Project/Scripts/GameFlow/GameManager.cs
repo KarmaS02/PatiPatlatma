@@ -178,6 +178,7 @@ namespace PatiPatlatma.GameFlow
 
             Session = loader.gameObject.AddComponent<LevelSession>();
             Session.Begin(this, loader.Builder, CurrentLevel);
+            loader.gameObject.AddComponent<LevelFeedback>().Begin(channels, loader.Builder.Player);
             States.TryTransition(GameStateId.Playing);
         }
 

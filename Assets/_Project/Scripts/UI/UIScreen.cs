@@ -61,11 +61,16 @@ namespace PatiPatlatma.UI
 
         private void OnDestroy() => Teardown();
 
-        protected static void Bind(UnityEngine.UI.Button button, Action action)
+        /// <summary>Butonu eyleme bağlar; tıklamada önce UI sesi kanala yayınlanır.</summary>
+        protected void Bind(UnityEngine.UI.Button button, Action action)
         {
             if (button == null) return;
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() =>
+            {
+                Channels?.OnSound?.Raise(Audio.SoundId.UIClick);
+                action();
+            });
         }
     }
 }

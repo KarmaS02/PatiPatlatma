@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::PatiPatlatma.Data.LevelCatalog
   levels:
   - {fileID: 11400000, guid: 70eb29011d37b8341821f785503c1641, type: 2}
+  - {fileID: 11400000, guid: bbcf4bd33c43e2848ab3a10eb25798f3, type: 2}
+  - {fileID: 11400000, guid: 4f7e66cafc00b8a4fa9791f237181178, type: 2}
   menuScene: MainMenu
   gameplayScene: Gameplay

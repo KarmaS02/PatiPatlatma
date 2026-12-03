@@ -32,6 +32,15 @@ namespace PatiPatlatma.Core.Events
         public FloatGameEvent OnTimerTick => timerTick;
         public StringGameEvent OnLevelStarted => levelStarted;
 
+        [Header("Geri bildirim (ses, efekt)")]
+        [SerializeField] private SoundGameEvent sound;
+        [SerializeField] private FloatGameEvent cameraShake;
+
+        /// <summary>Çalınacak ses; dinleyiciler replay:false ile abone olur.</summary>
+        public SoundGameEvent OnSound => sound;
+        /// <summary>Kamera sarsıntısı; değer şiddettir (piksel).</summary>
+        public FloatGameEvent OnCameraShake => cameraShake;
+
         /// <summary>Yeni oyunda önceki oturumun son değerleri tekrar oynatılmasın (yüksek skor hariç).</summary>
         public void ClearSessionValues()
         {
@@ -51,7 +60,14 @@ namespace PatiPatlatma.Core.Events
             c.Configure(CreateInstance<GameStateGameEvent>(), CreateInstance<IntGameEvent>(), CreateInstance<IntGameEvent>(),
                 CreateInstance<IntGameEvent>(), CreateInstance<BombDataGameEvent>(), CreateInstance<StatsGameEvent>(),
                 CreateInstance<IntGameEvent>(), CreateInstance<FloatGameEvent>(), CreateInstance<StringGameEvent>());
+            c.ConfigureFeedback(CreateInstance<SoundGameEvent>(), CreateInstance<FloatGameEvent>());
             return c;
+        }
+
+        public void ConfigureFeedback(SoundGameEvent soundEvent, FloatGameEvent shakeEvent)
+        {
+            sound = soundEvent;
+            cameraShake = shakeEvent;
         }
 
         /// <summary>Yalnızca üretim aracı ve <see cref="CreateRuntime"/> kullanır; oyun sırasında çağrılmaz.</summary>

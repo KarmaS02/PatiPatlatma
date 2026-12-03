@@ -74,6 +74,44 @@ namespace PatiPatlatma.Editor.AssetGeneration
             "W.a....2....__W\n" +
             "WWWWWWWWWWWWWWW";
 
+        public const string SecondLevelId = "Level_02";
+        public const string ThirdLevelId = "Level_03";
+
+        /// <summary>Kampanya sırası; katalog bu sırayla kurulur.</summary>
+        public static readonly string[] CampaignLevelIds = { FirstLevelId, SecondLevelId, ThirdLevelId };
+
+        // Mutfak: köpekler (kovalayan) ağırlıkta, mobilya ara yolları daraltır, tek portal çifti.
+        public const string SecondLayout =
+            "WWWWWWWWWWWWWWW\n" +
+            "WP_....F.....2W\n" +
+            "W_#.#.#.#.#.#.W\n" +
+            "W.....o...c...W\n" +
+            "W.#F#.#.#.#.#.W\n" +
+            "W2......x....oW\n" +
+            "W.#.#.#x#.#.#.W\n" +
+            "Wo....x...1...W\n" +
+            "W.#.#.#.#.#F#.W\n" +
+            "W...c....o...2W\n" +
+            "W.#.#.#.#.#.#.W\n" +
+            "W1.....o.....3W\n" +
+            "WWWWWWWWWWWWWWW";
+
+        // Çatı katı: rakip kediler (bombacı) ve ek kitaplıklarla daha dar koridorlar, iki portal çifti.
+        public const string ThirdLayout =
+            "WWWWWWWWWWWWWWW\n" +
+            "WP_...#...o..3W\n" +
+            "W_#.#.#.#.#.#.W\n" +
+            "W...d.....#...W\n" +
+            "W.#.#.#o#.#.#.W\n" +
+            "W3..........e.W\n" +
+            "W.#.#x#.#x#.#.W\n" +
+            "W.e.........2.W\n" +
+            "W.#.#.#o#.#.#.W\n" +
+            "W...#.....d...W\n" +
+            "W.#.#.#.#.#.#.W\n" +
+            "W2.....F.....3W\n" +
+            "WWWWWWWWWWWWWWW";
+
         [MenuItem("Tools/Cat Bomber/Generate Level Assets", priority = 23)]
         public static void Generate()
         {
@@ -88,6 +126,8 @@ namespace PatiPatlatma.Editor.AssetGeneration
             var enemies = CreateEnemies();
             CreateLevel(TestLevelId, "Test Odası", theme, TestLayout, density: 0f, seed: 0, time: 0f, loot, enemies); // haritada rakam yok: düşman doğmaz, testler listeyi kullanır
             CreateLevel(FirstLevelId, "Oturma Odası", theme, FirstLayout, density: 0.45f, seed: 7, time: 180f, loot, enemies);
+            CreateLevel(SecondLevelId, "Mutfak", theme, SecondLayout, density: 0.55f, seed: 21, time: 170f, loot, enemies);
+            CreateLevel(ThirdLevelId, "Çatı Katı", theme, ThirdLayout, density: 0.6f, seed: 42, time: 160f, loot, enemies);
 
             AssetDatabase.SaveAssets();
             Debug.Log("[AssetGen] Oyuncu, harita objeleri, power-up'lar, tema ve bölümler üretildi.");

@@ -23,6 +23,9 @@ namespace PatiPatlatma.Bombs
         /// <summary>Sahnedeki kurulu bombalar (AI tehlike haritası okur).</summary>
         public IReadOnlyCollection<Bomb> ActiveBombs => _active;
 
+        /// <summary>Bir bomba kurulduğunda (oyuncu ya da düşman); ses/efekt dinleyicileri için.</summary>
+        public event System.Action<Bomb> BombSpawned;
+
         private void Awake()
         {
             _grid = ServiceLocator.Get<GridManager>();
@@ -46,6 +49,7 @@ namespace PatiPatlatma.Bombs
             _active.Add(bomb);
             bomb.Finished += b => _active.Remove(b);
             bomb.Finished += pool.Release;
+            BombSpawned?.Invoke(bomb);
             return true;
         }
 

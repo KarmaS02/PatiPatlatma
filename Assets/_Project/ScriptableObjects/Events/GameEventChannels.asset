@@ -21,3 +21,5 @@ MonoBehaviour:
   enemyKilled: {fileID: 11400000, guid: 3a76a48c99ad8d74682c518e730318c4, type: 2}
   timerTick: {fileID: 11400000, guid: c65044548111eff44b9520af11f8adf2, type: 2}
   levelStarted: {fileID: 11400000, guid: da692b6ea1b0c924da217d42efd4330e, type: 2}
+  sound: {fileID: 11400000, guid: 008090f9c37808644b73c1c2eed924a6, type: 2}
+  cameraShake: {fileID: 11400000, guid: 2157c7b1acad18640885d2cd97baf246, type: 2}

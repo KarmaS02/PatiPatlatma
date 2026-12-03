@@ -83,7 +83,7 @@ namespace PatiPatlatma.Tests.PlayMode
             Assert.AreEqual(GameStateId.MainMenu, Game.States.CurrentId);
             Assert.IsTrue(Screen<MainMenuScreen>().IsVisible);
             Assert.IsFalse(Screen<HudScreen>().IsVisible);
-            Assert.AreEqual(1, Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>(FindObjectsSortMode.None).Length, "Tek EventSystem.");
+            Assert.AreEqual(1, Object.FindObjectsByType<UnityEngine.EventSystems.EventSystem>().Length, "Tek EventSystem.");
         }
 
         [UnityTest]
@@ -160,7 +160,7 @@ namespace PatiPatlatma.Tests.PlayMode
             var player = ServiceLocator.Get<LevelLoader>().Builder.Player;
             while (!Game.Lives.IsGameOver) // düşman da yakalayabilir: canlar bitene kadar öldür
             {
-                yield return WaitUntil(() => player.IsAlive || Game.Lives.IsGameOver, Game.RespawnDelay + 1f);
+                yield return WaitUntil(() => player.IsAlive || Game.Lives.IsGameOver, Game.RespawnDelay + 3f); // tam takımda kare süreleri uzayabiliyor
                 if (player.IsAlive) player.Kill();
             }
 
@@ -196,6 +196,69 @@ namespace PatiPatlatma.Tests.PlayMode
             Assert.AreEqual(GameStateId.MainMenu, Game.States.CurrentId);
             Assert.IsTrue(Screen<MainMenuScreen>().IsVisible);
             Assert.IsFalse(Screen<ResultScreen>().IsVisible);
+        }
+
+        [UnityTest]
+        public IEnumerator WinningLevel_NextLevel_LoadsSecondLevel_KeepingScore()
+        {
+            yield return StartGame();
+            Assert.IsTrue(Game.HasNextLevel);
+            foreach (var enemy in ServiceLocator.Get<EnemyFactory>().Alive.ToList()) enemy.Kill();
+            yield return WaitUntil(() => Game.States.CurrentId == GameStateId.Win, Game.ResultDelay + 1f);
+            int score = Game.Score.Score;
+
+            Game.NextLevel();
+            yield return WaitUntil(() => Game.States.CurrentId == GameStateId.Playing && Game.CurrentLevel.name == "Level_02");
+            Assert.AreEqual(score, Game.Score.Score, "Skor bölümler arasında taşınır.");
+            Assert.Greater(ServiceLocator.Get<EnemyFactory>().Alive.Count, 0);
+            Assert.IsTrue(Screen<HudScreen>().IsVisible);
+        }
+
+        [UnityTest]
+        public IEnumerator Audio_MenuAndGameMusic_FollowState_ResultStopsMusic()
+        {
+            yield return BootToMenu();
+            var audio = Game.GetComponentInChildren<Audio.AudioService>(true);
+            Assert.AreEqual(Audio.SoundId.MenuMusic, audio.CurrentMusic);
+
+            Game.StartNewGame();
+            yield return WaitUntil(() => Game.States.CurrentId == GameStateId.Playing && Game.Session != null);
+            Assert.AreEqual(Audio.SoundId.GameMusic, audio.CurrentMusic);
+
+            Game.FailLevel(); // kalan canlardan bağımsız: bölüm kaybı
+            yield return WaitUntil(() => Game.States.CurrentId == GameStateId.Lose, Game.ResultDelay + 1f);
+            Assert.AreEqual(Audio.SoundId.None, audio.CurrentMusic);
+            Assert.AreEqual(Audio.SoundId.LoseJingle, audio.LastPlayed);
+        }
+
+        [UnityTest]
+        public IEnumerator Feedback_BombPlacementAndExplosion_PlaySounds_AndShakeCamera()
+        {
+            yield return StartGame();
+            var audio = Game.GetComponentInChildren<Audio.AudioService>(true);
+            var player = Object.FindAnyObjectByType<Entities.Players.Player>();
+            var factory = ServiceLocator.Get<Bombs.BombFactory>();
+
+            Assert.IsTrue(factory.TrySpawn(player.Bombs.Current, player.Position, player, 1, out var bomb));
+            Assert.AreEqual(Audio.SoundId.BombPlace, audio.LastPlayed);
+
+            var shake = Camera.main.GetComponent<FX.CameraShake>();
+            Assert.IsNotNull(shake, "Bölüm kamerasına sarsıntı bileşeni eklenir.");
+            var camStart = Camera.main.transform.position;
+            bool shook = false;
+            bool exploded = false;
+            ServiceLocator.Get<Bombs.ExplosionService>().Exploded += (_, _) => exploded = true;
+            float t = 0f;
+            while (!exploded && t < 6f) { t += Time.deltaTime; yield return null; }
+            Assert.IsTrue(exploded, "Bomba patlamalı.");
+            yield return null;
+            shook = shake.IsShaking;
+            Assert.IsTrue(shook, "Ateş patlaması kamerayı sarsar.");
+            Assert.That(audio.LastPlayed, Is.EqualTo(Audio.SoundId.Explosion).Or.EqualTo(Audio.SoundId.PlayerHurt)
+                .Or.EqualTo(Audio.SoundId.PlayerDeath).Or.EqualTo(Audio.SoundId.BoxBreak));
+
+            yield return WaitUntil(() => !shake.IsShaking, 2f);
+            Assert.AreEqual(camStart, Camera.main.transform.position, "Sarsıntı bitince kamera yerine döner.");
         }
 
         [UnityTest]

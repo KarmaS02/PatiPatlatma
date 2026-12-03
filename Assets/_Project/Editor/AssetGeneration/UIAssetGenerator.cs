@@ -68,6 +68,9 @@ namespace PatiPatlatma.Editor.AssetGeneration
                 LoadOrCreate<IntGameEvent>(EventPath("OnEnemyKilled")),
                 LoadOrCreate<FloatGameEvent>(EventPath("OnTimerTick")),
                 LoadOrCreate<StringGameEvent>(EventPath("OnLevelStarted")));
+            channels.ConfigureFeedback(
+                LoadOrCreate<SoundGameEvent>(EventPath("OnSound")),
+                LoadOrCreate<FloatGameEvent>(EventPath("OnCameraShake")));
             EditorUtility.SetDirty(channels);
             return channels;
         }
@@ -77,7 +80,14 @@ namespace PatiPatlatma.Editor.AssetGeneration
         private static LevelCatalog CreateCatalog()
         {
             var catalog = LoadOrCreate<LevelCatalog>(CatalogPath);
-            catalog.Configure(new[] { LevelAssetGenerator.LoadLevel(LevelAssetGenerator.FirstLevelId) }, MenuSceneName, GameplaySceneName);
+            var levels = new System.Collections.Generic.List<LevelData>();
+            foreach (var id in LevelAssetGenerator.CampaignLevelIds)
+            {
+                var level = LevelAssetGenerator.LoadLevel(id);
+                if (level != null) levels.Add(level);
+            }
+
+            catalog.Configure(levels.ToArray(), MenuSceneName, GameplaySceneName);
             EditorUtility.SetDirty(catalog);
             return catalog;
         }
@@ -100,6 +110,8 @@ namespace PatiPatlatma.Editor.AssetGeneration
                 eventSystem.transform.SetParent(root.transform, false);
                 eventSystem.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
 
+                CreateAudio(root.transform, channels);
+
                 var canvas = CreateCanvas(root.transform);
                 var menu = BuildMainMenu(canvas);
                 var hud = BuildHud(canvas);
@@ -113,6 +125,46 @@ namespace PatiPatlatma.Editor.AssetGeneration
             {
                 Object.DestroyImmediate(root);
             }
+        }
+
+        /// <summary>
+        /// Ses çalar: müzik, UI ve 8'li efekt havuzu. Her kaynak mikserin ilgili grubuna (public outputAudioMixerGroup)
+        /// bağlanır; mikser yoksa kaynaklar doğrudan dinleyiciye gider.
+        /// </summary>
+        private static void CreateAudio(Transform parent, GameEventChannels channels)
+        {
+            const int sfxVoices = 8;
+            var go = new GameObject("Audio");
+            go.transform.SetParent(parent, false);
+
+            var mixer = AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>(ProceduralAudioGenerator.MixerPath);
+            var music = AddSource(go, FindGroup(mixer, "Music"));
+            var ui = AddSource(go, FindGroup(mixer, "UI"));
+            var sfx = new AudioSource[sfxVoices];
+            var sfxGroup = FindGroup(mixer, "SFX");
+            for (int i = 0; i < sfxVoices; i++) sfx[i] = AddSource(go, sfxGroup);
+
+            var library = AssetDatabase.LoadAssetAtPath<PatiPatlatma.Audio.SoundLibrary>(ProceduralAudioGenerator.LibraryPath);
+            if (library == null) Debug.LogWarning("[AssetGen] SoundLibrary yok; önce ses üretimi çalışmalı.");
+            go.AddComponent<PatiPatlatma.Audio.AudioService>().Configure(channels, library, music, ui, sfx);
+        }
+
+        private static AudioSource AddSource(GameObject go, UnityEngine.Audio.AudioMixerGroup group)
+        {
+            var source = go.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.spatialBlend = 0f;
+            source.outputAudioMixerGroup = group;
+            return source;
+        }
+
+        private static UnityEngine.Audio.AudioMixerGroup FindGroup(UnityEngine.Audio.AudioMixer mixer, string name)
+        {
+            if (mixer == null) return null;
+            foreach (var group in mixer.FindMatchingGroups(""))
+                if (group.name == name) return group;
+            Debug.LogWarning($"[AssetGen] Mikserde '{name}' grubu yok.");
+            return null;
         }
 
         private static RectTransform CreateCanvas(Transform parent)

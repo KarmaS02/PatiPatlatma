@@ -22,6 +22,7 @@ sysinfo.txt
 *.pdb
 *.mdb
 # Builds / test output
+/Builds/
 *.apk
 *.unitypackage
 /TestResults*.xml

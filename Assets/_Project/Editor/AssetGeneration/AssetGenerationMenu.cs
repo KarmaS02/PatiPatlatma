@@ -30,7 +30,9 @@ namespace PatiPatlatma.Editor.AssetGeneration
             GameplayAssetGenerator.Generate();
             LevelAssetGenerator.Generate();
             PixelFontGenerator.Generate();
+            ProceduralAudioGenerator.Generate();
             UIAssetGenerator.Generate();
+            SpriteAtlasGenerator.GenerateAll();
         }
 
         [MenuItem(Root + "Generate Tiles", priority = 21)]
