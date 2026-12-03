@@ -61,7 +61,10 @@ namespace PatiPatlatma.Tests.PlayMode
 
         private IEnumerator BootToMenu()
         {
+            // Boot artık Pati Arena'ya açılır; bölümlü kampanya (Hikaye modu) oradan GameManager ile başlar.
             yield return SceneManager.LoadSceneAsync(GameConstants.BootSceneName, LoadSceneMode.Single);
+            yield return WaitUntil(() => SceneManager.GetActiveScene().name == PatiPatlatma.Arena.StoryBridge.ArenaScene);
+            GameManager.Ensure().QuitToMenu();
             yield return WaitUntil(() => SceneManager.GetActiveScene().name == "MainMenu" && Game != null);
             yield return null;
         }

@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/Boot.unity
     guid: 0225ad1ca52aa5a499e63f4517227dc3
   - enabled: 1
+    path: Assets/_Project/Scenes/Arena.unity
+    guid: a9b3ef58189f0c845b9a4cd41d51de00
+  - enabled: 1
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: af460e7ba3377fc489358b6e9db90ff3
   - enabled: 1

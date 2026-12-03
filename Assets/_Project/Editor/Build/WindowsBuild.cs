@@ -17,6 +17,7 @@ namespace PatiPatlatma.Editor.Build
         public static readonly string[] Scenes =
         {
             "Assets/_Project/Scenes/Boot.unity",
+            "Assets/_Project/Scenes/Arena.unity",
             "Assets/_Project/Scenes/MainMenu.unity",
             "Assets/_Project/Scenes/Gameplay.unity",
         };

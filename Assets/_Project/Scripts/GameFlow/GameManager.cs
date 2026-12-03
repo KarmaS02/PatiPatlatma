@@ -93,7 +93,11 @@ namespace PatiPatlatma.GameFlow
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => Instance = null;
+        private static void ResetStatics()
+        {
+            Instance = null;
+            ReturnToArena = null;
+        }
 
         // ---------- IGameHost ----------
 
@@ -151,9 +155,17 @@ namespace PatiPatlatma.GameFlow
             SceneManager.LoadScene(catalog != null ? catalog.MenuScene : "MainMenu");
         }
 
+        /// <summary>Hikâye moduna Pati Arena menüsünden girildiyse "Çıkış" oraya döner (null ise uygulama kapanır).</summary>
+        public static Action ReturnToArena;
+
         public void QuitApplication()
         {
             Score.CommitHighScore();
+            if (ReturnToArena != null)
+            {
+                ReturnToArena();
+                return;
+            }
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
 #else

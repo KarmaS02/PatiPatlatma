@@ -1,5 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
+using PatiPatlatma.Arena;
 using PatiPatlatma.Core;
 using PatiPatlatma.GameFlow;
 using UnityEngine;
@@ -18,14 +19,18 @@ namespace PatiPatlatma.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator BootScene_Boots_ThenMenuHasPixelPerfectCamera()
+        public IEnumerator BootScene_Boots_ThenArenaHasPixelPerfectCamera()
         {
             yield return SceneManager.LoadSceneAsync(GameConstants.BootSceneName, LoadSceneMode.Single);
             Assert.IsTrue(GameBootstrap.HasBooted, "GameBootstrap Awake çalışmadı.");
-            Assert.IsNotNull(GameManager.Instance, "Boot kalıcı GameManager'ı oluşturmalı.");
 
-            for (int i = 0; i < 10 && SceneManager.GetActiveScene().name != "MainMenu"; i++) yield return null;
-            Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
+            // Ana akış Pati Arena: Boot → Arena sahnesi (kedi evi menüsü).
+            for (int i = 0; i < 10 && SceneManager.GetActiveScene().name != StoryBridge.ArenaScene; i++) yield return null;
+            Assert.AreEqual(StoryBridge.ArenaScene, SceneManager.GetActiveScene().name);
+            yield return null;
+            var app = Object.FindAnyObjectByType<ArenaApp>();
+            Assert.IsNotNull(app, "Arena sahnesinde ArenaApp yok.");
+            Assert.AreEqual(PatiPatlatma.Arena.UI.ScreenId.Menu, app.UI.Current);
 
             var cam = Camera.main;
             Assert.IsNotNull(cam, "MainCamera yok.");
