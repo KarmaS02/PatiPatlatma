@@ -21,11 +21,6 @@ namespace PatiPatlatma.UI
         {
             Bind(playButton, Commands.StartNewGame);
             Bind(quitButton, Commands.QuitApplication);
-            if (GameFlow.GameManager.ReturnToArena != null && quitButton != null)
-            {
-                var label = quitButton.GetComponentInChildren<TMP_Text>();
-                if (label != null) label.text = "PATİ ARENA";
-            }
             Channels.OnHighScoreChanged.Subscribe(ShowHighScore);
         }
 

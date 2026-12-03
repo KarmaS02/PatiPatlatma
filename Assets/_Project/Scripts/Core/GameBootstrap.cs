@@ -1,15 +1,13 @@
 using PatiPatlatma.Arena;
 using PatiPatlatma.Core.Services;
-using PatiPatlatma.GameFlow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace PatiPatlatma.Core
 {
     /// <summary>
-    /// Boot sahnesinin giriş noktası: servis kaydını temizler ve ana akışa geçer. Ana akış Pati Arena
-    /// (Arena sahnesi: kedi evi menüsü → oda/kedi seçimi → maç, LAN). Önceki fazların bölümlü kampanyası
-    /// arena menüsündeki "Hikaye modu" ile açılır; Arena sahnesi derlemede yoksa doğrudan ona düşülür.
+    /// Boot sahnesinin giriş noktası: servis kaydını temizler ve Pati Arena'yı açar
+    /// (Arena sahnesi: kedi evi menüsü → oda/kedi seçimi → maç, LAN).
     /// </summary>
     [DefaultExecutionOrder(-1000)]
     public sealed class GameBootstrap : MonoBehaviour
@@ -24,16 +22,7 @@ namespace PatiPatlatma.Core
             HasBooted = true;
         }
 
-        private void Start()
-        {
-            if (StoryBridge.ArenaAvailable)
-            {
-                SceneManager.LoadScene(StoryBridge.ArenaScene);
-                return;
-            }
-
-            GameManager.Ensure().QuitToMenu(); // Boot → MainMenu durumu ve sahnesi
-        }
+        private void Start() => SceneManager.LoadScene(ArenaApp.SceneName);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => HasBooted = false;

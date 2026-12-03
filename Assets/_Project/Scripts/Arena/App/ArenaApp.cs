@@ -28,6 +28,8 @@ namespace PatiPatlatma.Arena
     /// </summary>
     public sealed class ArenaApp : MonoBehaviour
     {
+        public const string SceneName = "Arena";
+
         [SerializeField] private TMP_FontAsset font;
 
         public readonly Seat[] Seats =

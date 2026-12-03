@@ -25,8 +25,8 @@ namespace PatiPatlatma.Tests.PlayMode
             Assert.IsTrue(GameBootstrap.HasBooted, "GameBootstrap Awake çalışmadı.");
 
             // Ana akış Pati Arena: Boot → Arena sahnesi (kedi evi menüsü).
-            for (int i = 0; i < 10 && SceneManager.GetActiveScene().name != StoryBridge.ArenaScene; i++) yield return null;
-            Assert.AreEqual(StoryBridge.ArenaScene, SceneManager.GetActiveScene().name);
+            for (int i = 0; i < 10 && SceneManager.GetActiveScene().name != ArenaApp.SceneName; i++) yield return null;
+            Assert.AreEqual(ArenaApp.SceneName, SceneManager.GetActiveScene().name);
             yield return null;
             var app = Object.FindAnyObjectByType<ArenaApp>();
             Assert.IsNotNull(app, "Arena sahnesinde ArenaApp yok.");

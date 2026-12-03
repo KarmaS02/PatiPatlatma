@@ -30,7 +30,6 @@ namespace PatiPatlatma.Arena.UI
             F.Button(r2, "Hızlı maç - 1 kişi", () => App.QuickMatch(1));
             F.Button(r2, "Hızlı maç - 2 kişi", () => App.QuickMatch(2));
             var r3 = Row();
-            F.Button(r3, "Hikaye modu", OpenStory, BtnStyle.Alt);
             F.Button(r3, "Çıkış", Quit, BtnStyle.Alt);
             Para("WASD+Boşluk - yön tuşları+Enter - P duraklat - M ses", 11, Pal.Text2);
         }
@@ -75,12 +74,6 @@ namespace PatiPatlatma.Arena.UI
                 _rugCats[i].sprite = CatArt.Frames(i, ArenaApp.SeatColor(i % 4), i % 6)[(int)Facing.Right][f];
                 _rugCats[i].rectTransform.anchoredPosition = new Vector2(x, -12);
             }
-        }
-
-        private void OpenStory()
-        {
-            App.PlaySound("tick");
-            StoryBridge.OpenStory();
         }
 
         private static void Quit()
